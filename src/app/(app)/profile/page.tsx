@@ -134,59 +134,62 @@ export default function ProfilePage() {
   };
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6">
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
       {/* Header Stats Card */}
-      <PixelCard variant="highlight" className="grid gap-6 md:grid-cols-12">
+      <PixelCard
+        variant="highlight"
+        className="animate-reveal grid items-center gap-6 md:grid-cols-12"
+      >
         <div className="flex items-center gap-4 md:col-span-5">
-          <div className="flex h-16 w-16 items-center justify-center border-2 border-[#38BDF8] bg-[#0B0D14] text-3xl pixel-shadow-sm">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#4C7EFF]/40 bg-[#4C7EFF]/10 text-2xl">
             <span aria-hidden="true">{currentAvatar.glyph}</span>
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-pixel text-xl text-[#F1F5F9]">
+              <h1 className="font-display text-2xl font-semibold tracking-tight text-[#F0F2F5]">
                 {user.username}
               </h1>
               <PixelBadge variant={rankTier.badgeVariant}>
                 {rankTier.label}
               </PixelBadge>
             </div>
-            <p className="mt-1 text-xs text-[#94A3B8]">{user.email}</p>
+            <p className="mt-0.5 text-xs text-[#98A0AD]">{user.email}</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:col-span-7">
-          <div className="border border-[#2A3248] bg-[#0B0D14] p-3">
-            <p className="text-[11px] uppercase text-[#94A3B8]">ELO Global</p>
-            <p className="mt-1 font-pixel text-lg text-[#38BDF8]">{user.elo}</p>
+        <dl className="grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-5 sm:grid-cols-4 md:col-span-7 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+          <div>
+            <dt className="text-xs text-[#666F7D]">ELO global</dt>
+            <dd className="mt-1 font-mono text-xl font-semibold text-[#7CA3FF] tabular-nums">
+              {user.elo}
+            </dd>
           </div>
-          <div className="border border-[#2A3248] bg-[#0B0D14] p-3">
-            <p className="text-[11px] uppercase text-[#94A3B8]">Vitórias</p>
-            <p className="mt-1 font-pixel text-lg text-[#4ADE80]">
+          <div>
+            <dt className="text-xs text-[#666F7D]">Vitórias</dt>
+            <dd className="mt-1 font-mono text-xl font-semibold text-[#48DCA3] tabular-nums">
               {user.stats.wins}
-            </p>
+            </dd>
           </div>
-          <div className="border border-[#2A3248] bg-[#0B0D14] p-3">
-            <p className="text-[11px] uppercase text-[#94A3B8]">
-              Derrotas / Empates
-            </p>
-            <p className="mt-1 font-pixel text-lg text-[#F1F5F9]">
+          <div>
+            <dt className="text-xs text-[#666F7D]">Derrotas / Empates</dt>
+            <dd className="mt-1 font-mono text-xl font-semibold text-[#F0F2F5] tabular-nums">
               {user.stats.losses} / {user.stats.draws}
-            </p>
+            </dd>
           </div>
-          <div className="border border-[#2A3248] bg-[#0B0D14] p-3">
-            <p className="text-[11px] uppercase text-[#94A3B8]">Win Rate</p>
-            <p className="mt-1 font-pixel text-lg text-[#C084FC]">
+          <div>
+            <dt className="text-xs text-[#666F7D]">Aproveitamento</dt>
+            <dd className="mt-1 font-mono text-xl font-semibold text-[#BEA0F9] tabular-nums">
               {user.stats.winRate}%
-            </p>
+            </dd>
           </div>
-        </div>
+        </dl>
       </PixelCard>
 
-      {/* Tabs */}
+      {/* Segmented Tabs */}
       <div
         role="tablist"
         aria-label="Seções do perfil"
-        className="flex flex-wrap gap-2 border-b-2 border-[#2A3248] pb-3"
+        className="inline-flex flex-wrap gap-1 rounded-xl border border-white/[0.08] bg-[#1A1C20] p-1"
       >
         {[
           { id: 'history' as const, label: 'Histórico de Partidas' },
@@ -200,10 +203,10 @@ export default function ProfilePage() {
             aria-selected={activeTab === tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={cn(
-              'border-2 px-4 py-2 font-pixel text-xs uppercase tracking-wider transition-colors cursor-pointer',
+              'rounded-lg px-4 py-2 text-xs font-medium transition-all duration-200 cursor-pointer',
               activeTab === tab.id
-                ? 'border-[#38BDF8] bg-[#1A2030] text-[#38BDF8]'
-                : 'border-[#2A3248] bg-[#131722] text-[#94A3B8] hover:text-[#F1F5F9]',
+                ? 'bg-white/[0.09] text-[#F0F2F5] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                : 'text-[#98A0AD] hover:text-[#F0F2F5]',
             )}
           >
             {tab.label}
@@ -213,13 +216,13 @@ export default function ProfilePage() {
 
       {/* Tab: Match History */}
       {activeTab === 'history' && (
-        <PixelCard noPadding className="overflow-hidden">
+        <PixelCard noPadding className="animate-tab-in overflow-hidden">
           {history.length === 0 ? (
-            <div className="p-8 text-center space-y-3">
-              <p className="font-pixel text-sm text-[#94A3B8]">
-                NENHUMA PARTIDA REGISTRADA AINDA
+            <div className="p-10 text-center space-y-4">
+              <p className="text-sm text-[#98A0AD]">
+                Nenhuma partida registrada ainda.
               </p>
-              <Link href="/lobby">
+              <Link href="/lobby" className="inline-block">
                 <PixelButton variant="primary" size="sm">
                   Disputar primeiro duelo
                 </PixelButton>
@@ -230,29 +233,37 @@ export default function ProfilePage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b-2 border-[#2A3248] bg-[#1A2030] font-pixel text-[11px] uppercase text-[#94A3B8]">
-                      <th className="px-4 py-3">Desafio</th>
-                      <th className="px-4 py-3">Modo / Nível</th>
-                      <th className="px-4 py-3">Oponente</th>
-                      <th className="px-4 py-3">Resultado</th>
-                      <th className="px-4 py-3 text-right">ELO</th>
-                      <th className="px-4 py-3 text-right">Duração</th>
-                      <th className="px-4 py-3 text-right">Revisão</th>
+                    <tr className="border-b border-white/[0.07] text-xs font-medium text-[#666F7D]">
+                      <th className="px-5 py-3.5 font-medium">Desafio</th>
+                      <th className="px-5 py-3.5 font-medium">Modo / Nível</th>
+                      <th className="px-5 py-3.5 font-medium">Oponente</th>
+                      <th className="px-5 py-3.5 font-medium">Resultado</th>
+                      <th className="px-5 py-3.5 text-right font-medium">
+                        ELO
+                      </th>
+                      <th className="px-5 py-3.5 text-right font-medium">
+                        Duração
+                      </th>
+                      <th className="px-5 py-3.5 text-right font-medium">
+                        Revisão
+                      </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#2A3248]">
+                  <tbody className="divide-y divide-white/[0.06]">
                     {history.map((item) => (
                       <tr
                         key={item.id}
-                        className="hover:bg-[#1A2030]/60 transition-colors"
+                        className="transition-colors duration-150 hover:bg-white/[0.03]"
                       >
-                        <td className="px-4 py-3 font-medium text-[#F1F5F9]">
+                        <td className="px-5 py-3.5 font-medium text-[#F0F2F5]">
                           {item.problemTitle}
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-3.5">
                           <div className="flex items-center gap-1.5">
                             <PixelBadge
-                              variant={item.mode === 'RANKED' ? 'cyan' : 'purple'}
+                              variant={
+                                item.mode === 'RANKED' ? 'cyan' : 'purple'
+                              }
                             >
                               {item.mode === 'RANKED' ? 'Ranqueada' : 'Privada'}
                             </PixelBadge>
@@ -265,13 +276,13 @@ export default function ProfilePage() {
                             </PixelBadge>
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-[#94A3B8]">
+                        <td className="px-5 py-3.5 text-[#98A0AD]">
                           {item.opponentUsername}{' '}
-                          <span className="font-mono text-xs text-[#64748B]">
+                          <span className="font-mono text-xs text-[#666F7D] tabular-nums">
                             ({item.opponentElo})
                           </span>
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-3.5">
                           <PixelBadge
                             variant={
                               item.outcome === 'WIN'
@@ -290,26 +301,26 @@ export default function ProfilePage() {
                         </td>
                         <td
                           className={cn(
-                            'px-4 py-3 text-right font-pixel text-xs',
+                            'px-5 py-3.5 text-right font-mono text-xs font-medium tabular-nums',
                             item.eloDelta > 0
-                              ? 'text-[#4ADE80]'
+                              ? 'text-[#48DCA3]'
                               : item.eloDelta < 0
-                                ? 'text-[#F87171]'
-                                : 'text-[#64748B]',
+                                ? 'text-[#FF8585]'
+                                : 'text-[#666F7D]',
                           )}
                         >
                           {formatEloDelta(item.eloDelta)}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono text-xs text-[#94A3B8]">
+                        <td className="px-5 py-3.5 text-right font-mono text-xs text-[#98A0AD] tabular-nums">
                           {formatCountdown(item.durationSeconds)}
                         </td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="px-5 py-3.5 text-right">
                           <Link
                             href={`/match/${item.id}`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#38BDF8] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#7CA3FF] transition-colors hover:text-[#A3BFFF]"
                           >
                             Ver Diff
-                            <PixelIcon name="chevron-right" size={12} />
+                            <PixelIcon name="chevron-right" size={13} />
                           </Link>
                         </td>
                       </tr>
@@ -319,7 +330,7 @@ export default function ProfilePage() {
               </div>
 
               {historyTotalPages > 1 && (
-                <div className="flex items-center justify-between border-t border-[#2A3248] bg-[#1A2030] px-4 py-3 text-xs">
+                <div className="flex items-center justify-between border-t border-white/[0.07] bg-[#181A1F] px-5 py-3 text-xs">
                   <PixelButton
                     variant="secondary"
                     size="sm"
@@ -328,8 +339,8 @@ export default function ProfilePage() {
                   >
                     Anterior
                   </PixelButton>
-                  <span className="font-pixel text-[#94A3B8]">
-                    PÁGINA {historyPage} DE {historyTotalPages}
+                  <span className="font-mono text-[#98A0AD] tabular-nums">
+                    Página {historyPage} de {historyTotalPages}
                   </span>
                   <PixelButton
                     variant="secondary"
@@ -350,21 +361,20 @@ export default function ProfilePage() {
 
       {/* Tab: Edit Profile */}
       {activeTab === 'settings' && (
-        <PixelCard className="max-w-xl space-y-5">
+        <PixelCard className="animate-tab-in max-w-xl space-y-5">
           <div>
-            <h2 className="font-pixel text-base text-[#F1F5F9]">
-              DADOS DO PERFIL
+            <h2 className="font-display text-lg font-semibold tracking-tight text-[#F0F2F5]">
+              Dados do perfil
             </h2>
-            <p className="mt-1 text-xs text-[#94A3B8]">
-              Atualize seu username público, e-mail de recuperação ou avatar
-              pixelado.
+            <p className="mt-1 text-xs text-[#98A0AD]">
+              Atualize seu username público, e-mail de recuperação ou avatar.
             </p>
           </div>
 
           {profileMessage && (
             <div
               role="status"
-              className="border-2 border-[#22C55E] bg-[#22C55E]/10 p-3 text-xs text-[#4ADE80]"
+              className="rounded-xl border border-[#2ECC8F]/30 bg-[#2ECC8F]/10 p-3.5 text-xs text-[#48DCA3]"
             >
               {profileMessage}
             </div>
@@ -373,7 +383,7 @@ export default function ProfilePage() {
           {profileError && (
             <div
               role="alert"
-              className="border-2 border-[#EF4444] bg-[#EF4444]/10 p-3 text-xs text-[#F87171]"
+              className="rounded-xl border border-[#F05A5A]/30 bg-[#F05A5A]/10 p-3.5 text-xs text-[#FF8585]"
             >
               {profileError}
             </div>
@@ -398,10 +408,10 @@ export default function ProfilePage() {
             />
 
             <div className="space-y-2">
-              <span className="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
-                Avatar Pixel
+              <span className="block text-xs font-medium text-[#98A0AD]">
+                Avatar
               </span>
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
                 {AVATARS.map((av) => {
                   const selected = selectedAvatarId === av.id;
                   return (
@@ -416,16 +426,16 @@ export default function ProfilePage() {
                       aria-label={av.label}
                       aria-pressed={selected}
                       className={cn(
-                        'flex flex-col items-center gap-1 border-2 p-2.5 text-center transition-colors cursor-pointer',
+                        'flex flex-col items-center gap-1.5 rounded-xl border p-3 text-center transition-all duration-200 cursor-pointer active:scale-95',
                         selected
-                          ? 'border-[#38BDF8] bg-[#1A2030]'
-                          : 'border-[#2A3248] bg-[#0B0D14] hover:border-[#3D4966]',
+                          ? 'border-[#4C7EFF]/60 bg-[#4C7EFF]/12'
+                          : 'border-white/[0.08] bg-[#131416] hover:border-white/[0.16]',
                       )}
                     >
                       <span className="text-xl" aria-hidden="true">
                         {av.glyph}
                       </span>
-                      <span className="truncate w-full text-[10px] text-[#94A3B8]">
+                      <span className="w-full truncate text-[11px] text-[#98A0AD]">
                         {av.label.split(' ')[0]}
                       </span>
                     </button>
@@ -448,12 +458,12 @@ export default function ProfilePage() {
 
       {/* Tab: Change Password */}
       {activeTab === 'security' && (
-        <PixelCard className="max-w-xl space-y-5">
+        <PixelCard className="animate-tab-in max-w-xl space-y-5">
           <div>
-            <h2 className="font-pixel text-base text-[#F1F5F9]">
-              ALTERAR SENHA
+            <h2 className="font-display text-lg font-semibold tracking-tight text-[#F0F2F5]">
+              Alterar senha
             </h2>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#98A0AD]">
               Informe sua senha atual para definir uma nova senha de acesso.
             </p>
           </div>
@@ -461,7 +471,7 @@ export default function ProfilePage() {
           {passwordMessage && (
             <div
               role="status"
-              className="border-2 border-[#22C55E] bg-[#22C55E]/10 p-3 text-xs text-[#4ADE80]"
+              className="rounded-xl border border-[#2ECC8F]/30 bg-[#2ECC8F]/10 p-3.5 text-xs text-[#48DCA3]"
             >
               {passwordMessage}
             </div>
@@ -470,7 +480,7 @@ export default function ProfilePage() {
           {passwordError && (
             <div
               role="alert"
-              className="border-2 border-[#EF4444] bg-[#EF4444]/10 p-3 text-xs text-[#F87171]"
+              className="rounded-xl border border-[#F05A5A]/30 bg-[#F05A5A]/10 p-3.5 text-xs text-[#FF8585]"
             >
               {passwordError}
             </div>

@@ -94,6 +94,8 @@ export class MockAuthService implements AuthService {
         draws: 0,
         totalMatches: 0,
         winRate: 0,
+        currentWinStreak: 0,
+        bestWinStreak: 0,
       },
       createdAt: new Date().toISOString(),
     };

@@ -2,6 +2,11 @@ import { z } from 'zod';
 import {
   PRIVATE_ROOM_MAX_MINUTES,
   PRIVATE_ROOM_MIN_MINUTES,
+  PROFILE_BIO_MAX_LENGTH,
+  PROFILE_GITHUB_MAX_LENGTH,
+  PROFILE_LOCATION_MAX_LENGTH,
+  PROFILE_PHOTO_ACCEPTED_TYPES,
+  PROFILE_PHOTO_MAX_SIZE_BYTES,
 } from './constants';
 import { isValidRoomCode } from './battle-rules';
 
@@ -82,9 +87,74 @@ export const updateProfileSchema = z.object({
     'arcade-bot',
     'bit-ninja',
   ]),
+  bio: z
+    .string()
+    .trim()
+    .max(
+      PROFILE_BIO_MAX_LENGTH,
+      `A bio deve ter no máximo ${PROFILE_BIO_MAX_LENGTH} caracteres.`,
+    )
+    .optional(),
+  favoriteLanguage: z
+    .enum(['javascript', 'typescript', 'python', ''])
+    .optional(),
+  location: z
+    .string()
+    .trim()
+    .max(
+      PROFILE_LOCATION_MAX_LENGTH,
+      `A localização deve ter no máximo ${PROFILE_LOCATION_MAX_LENGTH} caracteres.`,
+    )
+    .optional(),
+  githubUsername: z
+    .string()
+    .trim()
+    .max(
+      PROFILE_GITHUB_MAX_LENGTH,
+      `O usuário do GitHub deve ter no máximo ${PROFILE_GITHUB_MAX_LENGTH} caracteres.`,
+    )
+    .refine(
+      (value) =>
+        value === '' || /^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(value),
+      'Informe um usuário do GitHub válido (letras, números e hífens).',
+    )
+    .optional(),
 });
 
 export type UpdateProfileFormValues = z.infer<typeof updateProfileSchema>;
+
+export type ProfilePhotoValidationResult =
+  | { valid: true }
+  | { valid: false; error: string };
+
+export function validateProfilePhotoFile(file: {
+  type: string;
+  size: number;
+}): ProfilePhotoValidationResult {
+  const accepted = PROFILE_PHOTO_ACCEPTED_TYPES as readonly string[];
+  if (!accepted.includes(file.type)) {
+    return {
+      valid: false,
+      error: 'Formato não suportado. Envie uma imagem PNG, JPG, WebP ou GIF.',
+    };
+  }
+
+  if (file.size <= 0) {
+    return {
+      valid: false,
+      error: 'O arquivo selecionado está vazio.',
+    };
+  }
+
+  if (file.size > PROFILE_PHOTO_MAX_SIZE_BYTES) {
+    return {
+      valid: false,
+      error: 'A imagem deve ter no máximo 2 MB.',
+    };
+  }
+
+  return { valid: true };
+}
 
 export const changePasswordSchema = z
   .object({

@@ -3,21 +3,28 @@ import {
   calculateEloDelta,
   calculateRemainingSeconds,
   calculateWinRate,
+  calculateWinStreaksFromHistory,
   createRoomSchema,
   DIFFICULTY_CONFIG,
   evaluateBattleOutcome,
   formatCountdown,
   formatEloDelta,
   getRankTier,
+  getRankTierProgress,
   isAlertTimeRemaining,
   isValidRoomCode,
   joinRoomSchema,
   LANGUAGE_REGISTRY,
   loginSchema,
   normalizeRoomCode,
+  PROFILE_BIO_MAX_LENGTH,
+  PROFILE_PHOTO_MAX_SIZE_BYTES,
   registerSchema,
   resetPasswordSchema,
   SUPPORTED_LANGUAGES,
+  updateProfileSchema,
+  updateWinStreak,
+  validateProfilePhotoFile,
 } from './index';
 
 describe('Domain: battle-rules', () => {
@@ -241,5 +248,98 @@ describe('Domain: Schemas Zod', () => {
 
     expect(joinRoomSchema.safeParse({ code: 'CB-7K9P' }).success).toBe(true);
     expect(joinRoomSchema.safeParse({ code: '123' }).success).toBe(false);
+  });
+
+  it('calcula progresso de faixa ELO e sequências de vitórias (atual e recorde)', () => {
+    const goldProgress = getRankTierProgress(1400);
+    expect(goldProgress.currentTier.id).toBe('gold');
+    expect(goldProgress.nextTier?.id).toBe('platinum');
+    expect(goldProgress.progressPercent).toBe(50);
+    expect(goldProgress.eloToNextTier).toBe(100);
+
+    const masterProgress = getRankTierProgress(2200);
+    expect(masterProgress.nextTier).toBeNull();
+    expect(masterProgress.progressPercent).toBe(100);
+    expect(masterProgress.eloToNextTier).toBe(0);
+
+    expect(updateWinStreak(3, 5, 'WIN')).toEqual({
+      currentWinStreak: 4,
+      bestWinStreak: 5,
+    });
+    expect(updateWinStreak(5, 5, 'WIN')).toEqual({
+      currentWinStreak: 6,
+      bestWinStreak: 6,
+    });
+    expect(updateWinStreak(4, 6, 'LOSS')).toEqual({
+      currentWinStreak: 0,
+      bestWinStreak: 6,
+    });
+    expect(updateWinStreak(2, 6, 'DRAW')).toEqual({
+      currentWinStreak: 0,
+      bestWinStreak: 6,
+    });
+
+    expect(
+      calculateWinStreaksFromHistory([
+        'WIN',
+        'WIN',
+        'LOSS',
+        'WIN',
+        'WIN',
+        'WIN',
+        'WIN',
+      ]),
+    ).toEqual({
+      currentWinStreak: 2,
+      bestWinStreak: 4,
+    });
+  });
+
+  it('valida campos estendidos de perfil (bio, linguagem, github) e upload de foto', () => {
+    expect(
+      updateProfileSchema.safeParse({
+        username: 'pixel_dev',
+        email: 'dev@codebattle.dev',
+        avatarId: 'cyber-knight',
+        bio: 'Focado em grafos e programação dinâmica.',
+        favoriteLanguage: 'typescript',
+        location: 'São Paulo, BR',
+        githubUsername: 'pixel-dev',
+      }).success,
+    ).toBe(true);
+
+    expect(
+      updateProfileSchema.safeParse({
+        username: 'pixel_dev',
+        email: 'dev@codebattle.dev',
+        avatarId: 'cyber-knight',
+        bio: 'a'.repeat(PROFILE_BIO_MAX_LENGTH + 1),
+      }).success,
+    ).toBe(false);
+
+    expect(
+      updateProfileSchema.safeParse({
+        username: 'pixel_dev',
+        email: 'dev@codebattle.dev',
+        avatarId: 'cyber-knight',
+        githubUsername: '-invalido-',
+      }).success,
+    ).toBe(false);
+
+    expect(
+      validateProfilePhotoFile({ type: 'image/png', size: 120_000 }),
+    ).toEqual({ valid: true });
+
+    const badType = validateProfilePhotoFile({
+      type: 'application/pdf',
+      size: 50_000,
+    });
+    expect(badType.valid).toBe(false);
+
+    const tooLarge = validateProfilePhotoFile({
+      type: 'image/jpeg',
+      size: PROFILE_PHOTO_MAX_SIZE_BYTES + 1,
+    });
+    expect(tooLarge.valid).toBe(false);
   });
 });

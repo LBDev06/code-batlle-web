@@ -41,6 +41,17 @@ export const PRIVATE_ROOM_MIN_MINUTES = 5;
 export const PRIVATE_ROOM_MAX_MINUTES = 90;
 export const DEFAULT_STARTING_ELO = 1200;
 
+export const PROFILE_BIO_MAX_LENGTH = 240;
+export const PROFILE_LOCATION_MAX_LENGTH = 60;
+export const PROFILE_GITHUB_MAX_LENGTH = 39;
+export const PROFILE_PHOTO_MAX_SIZE_BYTES = 2 * 1024 * 1024; // 2 MB
+export const PROFILE_PHOTO_ACCEPTED_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+] as const;
+
 export interface EmoteDefinition {
   id: EmoteId;
   label: string;

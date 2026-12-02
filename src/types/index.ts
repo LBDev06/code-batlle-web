@@ -31,6 +31,8 @@ export interface UserStats {
   draws: number;
   totalMatches: number;
   winRate: number;
+  currentWinStreak: number;
+  bestWinStreak: number;
 }
 
 export interface UserProfile {
@@ -38,6 +40,11 @@ export interface UserProfile {
   username: string;
   email: string;
   avatarId: AvatarId;
+  avatarUrl?: string | null;
+  bio?: string;
+  favoriteLanguage?: SupportedLanguage | null;
+  location?: string;
+  githubUsername?: string;
   elo: number;
   stats: UserStats;
   createdAt: string;
@@ -90,6 +97,7 @@ export interface BattlePlayerBrief {
   userId: string;
   username: string;
   avatarId: AvatarId;
+  avatarUrl?: string | null;
   elo: number;
 }
 
@@ -116,11 +124,13 @@ export interface LeaderboardEntry {
   userId: string;
   username: string;
   avatarId: AvatarId;
+  avatarUrl?: string | null;
   elo: number;
   wins: number;
   losses: number;
   draws: number;
   winRate: number;
+  bestWinStreak?: number;
 }
 
 export interface LeaderboardResponse {
@@ -158,6 +168,7 @@ export interface MatchPlayerSummary {
   userId: string;
   username: string;
   avatarId: AvatarId;
+  avatarUrl?: string | null;
   eloBefore: number;
   eloDelta: number;
   passedTests: number;

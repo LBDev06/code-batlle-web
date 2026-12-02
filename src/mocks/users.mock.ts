@@ -64,6 +64,8 @@ function createSeedUsers(): StoredMockUser[] {
         draws: 2,
         totalMatches: 32,
         winRate: calculateWinRate(19, 11, 2),
+        currentWinStreak: 3,
+        bestWinStreak: 7,
       },
       createdAt: '2026-01-15T10:00:00.000Z',
     },

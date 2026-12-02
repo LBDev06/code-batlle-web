@@ -26,6 +26,95 @@ export function getRankTier(elo: number): RankTier {
   return RANK_TIERS[RANK_TIERS.length - 1]!;
 }
 
+export interface RankTierProgress {
+  currentTier: RankTier;
+  nextTier: RankTier | null;
+  progressPercent: number;
+  eloToNextTier: number;
+}
+
+export function getRankTierProgress(elo: number): RankTierProgress {
+  const currentIndex = RANK_TIERS.findIndex((tier) => elo >= tier.minElo);
+  const resolvedIndex =
+    currentIndex === -1 ? RANK_TIERS.length - 1 : currentIndex;
+  const currentTier = RANK_TIERS[resolvedIndex]!;
+  const nextTier = resolvedIndex > 0 ? RANK_TIERS[resolvedIndex - 1]! : null;
+
+  if (!nextTier) {
+    return {
+      currentTier,
+      nextTier: null,
+      progressPercent: 100,
+      eloToNextTier: 0,
+    };
+  }
+
+  const span = Math.max(1, nextTier.minElo - currentTier.minElo);
+  const gained = Math.max(0, elo - currentTier.minElo);
+  const progressPercent = Math.min(100, Math.round((gained / span) * 100));
+  const eloToNextTier = Math.max(0, nextTier.minElo - elo);
+
+  return {
+    currentTier,
+    nextTier,
+    progressPercent,
+    eloToNextTier,
+  };
+}
+
+export interface WinStreakMetrics {
+  currentWinStreak: number;
+  bestWinStreak: number;
+}
+
+export function updateWinStreak(
+  currentWinStreak: number,
+  bestWinStreak: number,
+  outcome: MatchOutcome,
+): WinStreakMetrics {
+  const safeCurrent = Math.max(0, currentWinStreak);
+  const safeBest = Math.max(safeCurrent, bestWinStreak);
+
+  if (outcome === 'WIN') {
+    const nextCurrent = safeCurrent + 1;
+    return {
+      currentWinStreak: nextCurrent,
+      bestWinStreak: Math.max(safeBest, nextCurrent),
+    };
+  }
+
+  return {
+    currentWinStreak: 0,
+    bestWinStreak: safeBest,
+  };
+}
+
+export function calculateWinStreaksFromHistory(
+  outcomesNewestFirst: MatchOutcome[],
+): WinStreakMetrics {
+  let currentWinStreak = 0;
+  let countingCurrent = true;
+  let runningStreak = 0;
+  let bestWinStreak = 0;
+
+  for (const outcome of outcomesNewestFirst) {
+    if (outcome === 'WIN') {
+      if (countingCurrent) {
+        currentWinStreak += 1;
+      }
+      runningStreak += 1;
+      if (runningStreak > bestWinStreak) {
+        bestWinStreak = runningStreak;
+      }
+    } else {
+      countingCurrent = false;
+      runningStreak = 0;
+    }
+  }
+
+  return { currentWinStreak, bestWinStreak };
+}
+
 const ELO_K_FACTOR = 32;
 
 export function calculateEloDelta(

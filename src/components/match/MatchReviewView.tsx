@@ -54,7 +54,7 @@ export function MatchReviewView({ matchId }: { matchId: string }) {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-6xl px-4 py-12 text-center text-sm text-[#94A3B8]">
+      <main className="mx-auto max-w-6xl px-4 py-16 text-center text-sm text-[#98A0AD]">
         Carregando resumo da partida...
       </main>
     );
@@ -62,16 +62,20 @@ export function MatchReviewView({ matchId }: { matchId: string }) {
 
   if (error || !match) {
     return (
-      <main className="mx-auto max-w-xl px-4 py-12">
+      <main className="mx-auto max-w-xl px-4 py-14">
         <PixelCard variant="danger" className="space-y-4 text-center">
-          <PixelIcon name="alert" size={28} className="text-[#F87171]" />
-          <h1 className="font-pixel text-lg text-[#F1F5F9]">
-            PARTIDA NÃO ENCONTRADA
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#F05A5A]/30 bg-[#F05A5A]/12 text-[#FF8585]">
+            <PixelIcon name="alert" size={22} />
+          </div>
+          <h1 className="font-display text-xl font-semibold tracking-tight text-[#F0F2F5]">
+            Partida não encontrada
           </h1>
-          <p className="text-sm text-[#94A3B8]">{error}</p>
-          <Link href="/lobby">
-            <PixelButton variant="primary">Voltar ao Lobby</PixelButton>
-          </Link>
+          <p className="text-sm text-[#98A0AD]">{error}</p>
+          <div className="pt-1">
+            <Link href="/lobby">
+              <PixelButton variant="primary">Voltar ao lobby</PixelButton>
+            </Link>
+          </div>
         </PixelCard>
       </main>
     );
@@ -91,87 +95,92 @@ export function MatchReviewView({ matchId }: { matchId: string }) {
 
   const bannerConfig = isDraw
     ? {
-        title: 'EMPATE TÉCNICO',
+        title: 'Empate técnico',
         subtitle: FINISH_REASON_LABELS[match.reason],
-        borderClass: 'border-[#F59E0B] bg-[#F59E0B]/10',
-        titleClass: 'text-[#FBBF24]',
+        surfaceClass:
+          'border-[#EAB34B]/30 bg-gradient-to-br from-[#EAB34B]/[0.1] via-[#1A1C20] to-[#1A1C20]',
+        titleClass: 'text-[#F3C873]',
       }
     : didWin
       ? {
-          title: 'VITÓRIA!',
+          title: 'Vitória!',
           subtitle: FINISH_REASON_LABELS[match.reason],
-          borderClass: 'border-[#22C55E] bg-[#22C55E]/10',
-          titleClass: 'text-[#4ADE80]',
+          surfaceClass:
+            'border-[#2ECC8F]/30 bg-gradient-to-br from-[#2ECC8F]/[0.1] via-[#1A1C20] to-[#1A1C20]',
+          titleClass: 'text-[#48DCA3]',
         }
       : {
-          title: 'DERROTA',
+          title: 'Derrota',
           subtitle: FINISH_REASON_LABELS[match.reason],
-          borderClass: 'border-[#EF4444] bg-[#EF4444]/10',
-          titleClass: 'text-[#F87171]',
+          surfaceClass:
+            'border-[#F05A5A]/30 bg-gradient-to-br from-[#F05A5A]/[0.1] via-[#1A1C20] to-[#1A1C20]',
+          titleClass: 'text-[#FF8585]',
         };
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-10">
       {/* Result Banner */}
       <div
         className={cn(
-          'border-2 p-6 sm:p-8 pixel-shadow flex flex-wrap items-center justify-between gap-6',
-          bannerConfig.borderClass,
+          'animate-reveal rounded-2xl border p-6 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] flex flex-wrap items-center justify-between gap-6',
+          bannerConfig.surfaceClass,
         )}
       >
-        <div className="space-y-2">
+        <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <PixelBadge variant={match.mode === 'RANKED' ? 'cyan' : 'purple'}>
-              {match.mode === 'RANKED' ? 'Ranqueada' : 'Sala Privada'}
+              {match.mode === 'RANKED' ? 'Ranqueada' : 'Sala privada'}
             </PixelBadge>
             <PixelBadge variant={diffMeta.badgeVariant}>
               {diffMeta.label}
             </PixelBadge>
-            <span className="font-mono text-xs text-[#94A3B8]">
-              Duração: {formatCountdown(durationSeconds)}
+            <span className="font-mono text-xs text-[#98A0AD] tabular-nums">
+              Duração {formatCountdown(durationSeconds)}
             </span>
           </div>
 
           <h1
             className={cn(
-              'font-pixel text-3xl sm:text-4xl tracking-wider',
+              'font-display text-3xl sm:text-4xl font-semibold tracking-tight',
               bannerConfig.titleClass,
             )}
           >
             {bannerConfig.title}
           </h1>
 
-          <p className="text-sm text-[#E2E8F0]">
-            Desafio: <strong>{match.problem.title}</strong> •{' '}
-            {bannerConfig.subtitle}
+          <p className="text-sm text-[#D8DEE6]">
+            Desafio:{' '}
+            <strong className="font-medium text-[#F0F2F5]">
+              {match.problem.title}
+            </strong>
+            <span className="mx-2 text-[#666F7D]">/</span>
+            <span className="text-[#98A0AD]">{bannerConfig.subtitle}</span>
           </p>
         </div>
 
-        <div className="flex flex-col items-start sm:items-end gap-3">
+        <div className="flex flex-col items-start sm:items-end gap-4">
           {match.mode === 'RANKED' ? (
-            <div className="border-2 border-[#2A3248] bg-[#0B0D14] px-5 py-3 text-right">
-              <p className="text-[11px] uppercase tracking-wider text-[#94A3B8]">
-                Variação de ELO
-              </p>
+            <div className="rounded-xl border border-white/[0.08] bg-[#131416] px-5 py-3.5 text-right">
+              <p className="text-xs text-[#98A0AD]">Variação de ELO</p>
               <p
                 className={cn(
-                  'font-pixel text-2xl',
+                  'mt-0.5 font-mono text-2xl font-semibold tabular-nums',
                   me.eloDelta > 0
-                    ? 'text-[#4ADE80]'
+                    ? 'text-[#48DCA3]'
                     : me.eloDelta < 0
-                      ? 'text-[#F87171]'
-                      : 'text-[#FBBF24]',
+                      ? 'text-[#FF8585]'
+                      : 'text-[#F3C873]',
                 )}
               >
                 {formatEloDelta(me.eloDelta)} ELO
               </p>
-              <p className="font-mono text-xs text-[#64748B]">
-                {me.eloBefore} → {Math.max(100, me.eloBefore + me.eloDelta)}
+              <p className="mt-0.5 font-mono text-xs text-[#666F7D] tabular-nums">
+                {me.eloBefore} para {Math.max(100, me.eloBefore + me.eloDelta)}
               </p>
             </div>
           ) : (
             <PixelBadge variant="purple">
-              PARTIDA AMISTOSA • SEM ELO
+              Partida amistosa • sem ELO
             </PixelBadge>
           )}
 
@@ -189,7 +198,7 @@ export function MatchReviewView({ matchId }: { matchId: string }) {
               </PixelButton>
             </Link>
             <Link href="/profile">
-              <PixelButton variant="ghost">Meu Histórico</PixelButton>
+              <PixelButton variant="ghost">Meu histórico</PixelButton>
             </Link>
           </div>
         </div>

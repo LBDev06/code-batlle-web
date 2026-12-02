@@ -36,24 +36,29 @@ export function SolutionDiffViewer({
   };
 
   return (
-    <section aria-label="Comparação lado a lado das soluções" className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-pixel text-base text-[#F1F5F9]">
-          COMPARAÇÃO DE SOLUÇÕES (LADO A LADO)
+    <section
+      aria-label="Comparação lado a lado das soluções"
+      className="space-y-5"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-display text-xl font-semibold tracking-tight text-[#F0F2F5]">
+          Comparação de soluções
         </h2>
-        <span className="text-xs text-[#94A3B8]">
-          Estude a abordagem do adversário para evoluir mais rápido
+        <span className="text-xs text-[#98A0AD]">
+          Compare a abordagem dos dois competidores linha por linha
         </span>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         {players.map((player) => {
           const isWinner = winnerId === player.userId;
           const isMe = currentUserId === player.userId;
           const lang = getLanguageDefinition(player.finalLanguage);
           const avatar =
             AVATARS.find((a) => a.id === player.avatarId) ?? AVATARS[0]!;
-          const lines = (player.finalCode || '// Sem código enviado').split('\n');
+          const lines = (player.finalCode || '// Sem código enviado').split(
+            '\n',
+          );
 
           return (
             <PixelCard
@@ -63,26 +68,31 @@ export function SolutionDiffViewer({
               className="flex flex-col overflow-hidden"
             >
               {/* Player Solution Header */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#2A3248] bg-[#1A2030] px-4 py-3">
-                <div className="flex items-center gap-2.5">
-                  <span className="text-lg" aria-hidden="true">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#1E2127] px-5 py-3.5">
+                <div className="flex items-center gap-3">
+                  <span
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#131416] text-base"
+                    aria-hidden="true"
+                  >
                     {avatar.glyph}
                   </span>
                   <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-semibold text-sm text-[#F1F5F9]">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-medium text-sm text-[#F0F2F5]">
                         {player.username}
                       </span>
                       {isMe && <PixelBadge variant="cyan">VOCÊ</PixelBadge>}
                       {isWinner && (
-                        <PixelBadge variant="emerald">VENCEDOR</PixelBadge>
+                        <PixelBadge variant="emerald">Vencedor</PixelBadge>
                       )}
                     </div>
-                    <p className="text-[11px] text-[#94A3B8]">
-                      {player.submissionsCount} envio(s) • Melhor marca:{' '}
-                      {player.bestSubmissionElapsedSeconds !== null
-                        ? formatCountdown(player.bestSubmissionElapsedSeconds)
-                        : '--:--'}
+                    <p className="mt-0.5 text-[11px] text-[#98A0AD] tabular-nums">
+                      {player.submissionsCount} envio(s) / Melhor marca:{' '}
+                      <span className="font-mono">
+                        {player.bestSubmissionElapsedSeconds !== null
+                          ? formatCountdown(player.bestSubmissionElapsedSeconds)
+                          : '--:--'}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -106,7 +116,7 @@ export function SolutionDiffViewer({
               </div>
 
               {/* Tests progress bar */}
-              <div className="border-b border-[#2A3248] bg-[#131722] px-4 py-2.5">
+              <div className="border-b border-white/[0.07] bg-[#16181C] px-5 py-3">
                 <HpProgressBar
                   passed={player.passedTests}
                   total={Math.max(1, player.totalTests)}
@@ -117,23 +127,23 @@ export function SolutionDiffViewer({
               </div>
 
               {/* Code Viewer with line numbers */}
-              <div className="flex-1 overflow-x-auto bg-[#0B0D14] p-4 font-mono text-xs leading-6">
+              <div className="flex-1 overflow-x-auto bg-[#111215] p-5 font-mono text-xs leading-6">
                 <pre className="m-0">
                   <code>
                     {lines.map((line, index) => (
                       <div key={index} className="flex gap-4">
                         <span
                           aria-hidden="true"
-                          className="w-7 shrink-0 select-none text-right text-[#475569]"
+                          className="w-7 shrink-0 select-none text-right text-[#4B5260] tabular-nums"
                         >
                           {index + 1}
                         </span>
                         <span
                           className={cn(
-                            'whitespace-pre text-[#E2E8F0]',
+                            'whitespace-pre text-[#DCE1EA]',
                             line.trim().startsWith('//') ||
                               line.trim().startsWith('#')
-                              ? 'text-[#64748B]'
+                              ? 'text-[#666F7D]'
                               : '',
                           )}
                         >

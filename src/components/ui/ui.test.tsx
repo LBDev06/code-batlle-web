@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -8,6 +8,7 @@ import {
   PixelCard,
   PixelInput,
   PixelModal,
+  UserAvatar,
 } from './index';
 
 describe('Design System UI Components', () => {
@@ -126,6 +127,39 @@ describe('Design System UI Components', () => {
 
       await user.click(screen.getByRole('button', { name: 'Fechar modal' }));
       expect(onClose).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe('UserAvatar', () => {
+    it('renderiza avatar padrão quando avatarUrl não está definido', () => {
+      const { container } = render(
+        <UserAvatar avatarId="neon-mage" username="pixel_dev" />,
+      );
+
+      expect(screen.queryByRole('img')).not.toBeInTheDocument();
+      expect(container).toHaveTextContent('✦');
+    });
+
+    it('renderiza imagem enviada e faz fallback para o avatar padrão em erro', () => {
+      const { container } = render(
+        <UserAvatar
+          avatarId="cyber-knight"
+          avatarUrl="data:image/png;base64,iVBORw0KGgo="
+          username="pixel_dev"
+        />,
+      );
+
+      const img = screen.getByRole('img', {
+        name: /foto de perfil de pixel_dev/i,
+      });
+      expect(img).toHaveAttribute(
+        'src',
+        'data:image/png;base64,iVBORw0KGgo=',
+      );
+
+      fireEvent.error(img);
+      expect(screen.queryByRole('img')).not.toBeInTheDocument();
+      expect(container).toHaveTextContent('⚔️');
     });
   });
 });

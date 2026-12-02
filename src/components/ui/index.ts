@@ -17,3 +17,9 @@ export { PixelModal } from './PixelModal';
 export type { PixelModalProps } from './PixelModal';
 export { PixelIcon } from './PixelIcon';
 export type { PixelIconName } from './PixelIcon';
+export { UserAvatar } from './UserAvatar';
+export type {
+  UserAvatarProps,
+  UserAvatarSize,
+  UserAvatarTone,
+} from './UserAvatar';

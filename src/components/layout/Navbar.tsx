@@ -3,8 +3,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { AVATARS, getRankTier } from '@/domain';
-import { PixelBadge, PixelButton, PixelIcon, cn } from '@/components/ui';
+import { getRankTier } from '@/domain';
+import {
+  PixelBadge,
+  PixelButton,
+  PixelIcon,
+  UserAvatar,
+  cn,
+} from '@/components/ui';
 import { useSession } from '@/stores/session-store';
 
 export function Navbar() {
@@ -23,9 +29,6 @@ export function Navbar() {
     { href: '/profile', label: 'Perfil', icon: 'user' as const },
   ];
 
-  const userAvatar = user
-    ? AVATARS.find((a) => a.id === user.avatarId) ?? AVATARS[0]!
-    : null;
   const userTier = user ? getRankTier(user.elo) : null;
 
   return (
@@ -78,18 +81,19 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          {user && userAvatar && userTier ? (
+          {user && userTier ? (
             <>
               <Link
                 href="/profile"
                 className="flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-[#1A1C20] py-1 pl-2 pr-1.5 transition-all duration-200 hover:border-white/[0.18] hover:bg-[#22252B]"
               >
-                <span
-                  aria-hidden="true"
-                  className="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.05] text-xs"
-                >
-                  {userAvatar.glyph}
-                </span>
+                <UserAvatar
+                  avatarId={user.avatarId}
+                  avatarUrl={user.avatarUrl}
+                  username={user.username}
+                  size="xs"
+                  className="border-white/[0.08] bg-white/[0.05]"
+                />
                 <span className="hidden sm:inline text-xs font-medium text-[#F0F2F5]">
                   {user.username}
                 </span>

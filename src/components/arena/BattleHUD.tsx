@@ -8,13 +8,14 @@ import type {
   MatchMode,
   OpponentStatus,
 } from '@/types';
-import { AVATARS, DIFFICULTY_CONFIG, EMOTES } from '@/domain';
+import { DIFFICULTY_CONFIG, EMOTES } from '@/domain';
 import type { ActiveFloatingEmote } from '@/hooks/useBattleSession';
 import {
   HpProgressBar,
   PixelBadge,
   PixelButton,
   PixelIcon,
+  UserAvatar,
   type PixelBadgeVariant,
 } from '@/components/ui';
 import { BattleTimer } from './BattleTimer';
@@ -70,11 +71,6 @@ export function BattleHUD({
   onRequestForfeit,
   onSimulateDisconnect,
 }: BattleHUDProps) {
-  const userAvatar =
-    AVATARS.find((a) => a.id === currentUser.avatarId) ?? AVATARS[0]!;
-  const opponentAvatar = opponent
-    ? (AVATARS.find((a) => a.id === opponent.avatarId) ?? AVATARS[2]!)
-    : AVATARS[2]!;
   const statusMeta = OPPONENT_STATUS_META[opponentStatus];
   const diffMeta = DIFFICULTY_CONFIG[difficulty];
 
@@ -104,9 +100,13 @@ export function BattleHUD({
       <div className="mx-auto grid max-w-[1600px] items-center gap-3 lg:grid-cols-12">
         {/* Player 1 (You) */}
         <div className="flex items-center gap-3 lg:col-span-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#4C7EFF]/40 bg-[#4C7EFF]/10 text-base">
-            <span aria-hidden="true">{userAvatar.glyph}</span>
-          </div>
+          <UserAvatar
+            avatarId={currentUser.avatarId}
+            avatarUrl={currentUser.avatarUrl}
+            username={currentUser.username}
+            size="sm"
+            tone="primary"
+          />
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex items-center gap-2">
               <span className="truncate text-xs font-semibold text-[#F0F2F5]">
@@ -172,9 +172,13 @@ export function BattleHUD({
             />
           </div>
 
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#A47CF3]/40 bg-[#A47CF3]/10 text-base">
-            <span aria-hidden="true">{opponentAvatar.glyph}</span>
-          </div>
+          <UserAvatar
+            avatarId={opponent?.avatarId ?? 'pixel-ghost'}
+            avatarUrl={opponent?.avatarUrl}
+            username={opponent?.username ?? 'Oponente'}
+            size="sm"
+            tone="opponent"
+          />
 
           <div className="flex shrink-0 items-center gap-1.5">
             {showMockControls && onSimulateDisconnect && !isFinished && (

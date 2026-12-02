@@ -2,13 +2,14 @@
 
 import React, { useState } from 'react';
 import type { MatchPlayerSummary } from '@/types';
-import { AVATARS, formatCountdown, getLanguageDefinition } from '@/domain';
+import { formatCountdown, getLanguageDefinition } from '@/domain';
 import {
   HpProgressBar,
   PixelBadge,
   PixelButton,
   PixelCard,
   PixelIcon,
+  UserAvatar,
   cn,
 } from '@/components/ui';
 
@@ -54,8 +55,6 @@ export function SolutionDiffViewer({
           const isWinner = winnerId === player.userId;
           const isMe = currentUserId === player.userId;
           const lang = getLanguageDefinition(player.finalLanguage);
-          const avatar =
-            AVATARS.find((a) => a.id === player.avatarId) ?? AVATARS[0]!;
           const lines = (player.finalCode || '// Sem código enviado').split(
             '\n',
           );
@@ -70,12 +69,13 @@ export function SolutionDiffViewer({
               {/* Player Solution Header */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#1E2127] px-5 py-3.5">
                 <div className="flex items-center gap-3">
-                  <span
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#131416] text-base"
-                    aria-hidden="true"
-                  >
-                    {avatar.glyph}
-                  </span>
+                  <UserAvatar
+                    avatarId={player.avatarId}
+                    avatarUrl={player.avatarUrl}
+                    username={player.username}
+                    size="sm"
+                    tone={isMe ? 'primary' : 'default'}
+                  />
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-medium text-sm text-[#F0F2F5]">

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { LeaderboardResponse } from '@/types';
-import { AVATARS, getRankTier } from '@/domain';
+import { getRankTier } from '@/domain';
 import { getProfileService } from '@/services';
 import { useSession } from '@/stores/session-store';
 import {
@@ -11,6 +11,7 @@ import {
   PixelButton,
   PixelCard,
   PixelIcon,
+  UserAvatar,
   cn,
 } from '@/components/ui';
 
@@ -72,6 +73,13 @@ export default function LeaderboardPage() {
             <span className="font-mono text-2xl font-semibold text-[#7CA3FF] tabular-nums">
               #{data.currentUserEntry.rank}
             </span>
+            <UserAvatar
+              avatarId={data.currentUserEntry.avatarId}
+              avatarUrl={data.currentUserEntry.avatarUrl}
+              username={data.currentUserEntry.username}
+              size="md"
+              tone="primary"
+            />
             <div>
               <p className="text-xs text-[#98A0AD]">Sua posição atual</p>
               <div className="mt-0.5 flex items-center gap-2">
@@ -132,9 +140,6 @@ export default function LeaderboardPage() {
                   {data.items.map((entry) => {
                     const isMe = entry.userId === user?.id;
                     const tier = getRankTier(entry.elo);
-                    const avatar =
-                      AVATARS.find((a) => a.id === entry.avatarId) ??
-                      AVATARS[0]!;
                     return (
                       <tr
                         key={entry.userId}
@@ -160,15 +165,19 @@ export default function LeaderboardPage() {
                           </span>
                         </td>
                         <td className="px-5 py-3.5 font-medium text-[#F0F2F5]">
-                          <span className="mr-2.5" aria-hidden="true">
-                            {avatar.glyph}
-                          </span>
-                          {entry.username}
-                          {isMe && (
-                            <PixelBadge variant="cyan" className="ml-2">
-                              VOCÊ
-                            </PixelBadge>
-                          )}
+                          <div className="flex items-center gap-2.5">
+                            <UserAvatar
+                              avatarId={entry.avatarId}
+                              avatarUrl={entry.avatarUrl}
+                              username={entry.username}
+                              size="xs"
+                              tone={isMe ? 'primary' : 'default'}
+                            />
+                            <span>{entry.username}</span>
+                            {isMe && (
+                              <PixelBadge variant="cyan">VOCÊ</PixelBadge>
+                            )}
+                          </div>
                         </td>
                         <td className="px-5 py-3.5">
                           <PixelBadge variant={tier.badgeVariant}>

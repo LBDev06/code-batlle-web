@@ -7,7 +7,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { BattlePlayerBrief, Difficulty } from '@/types';
 import {
-  AVATARS,
   createRoomSchema,
   DIFFICULTY_CONFIG,
   DIFFICULTY_LIST,
@@ -31,6 +30,7 @@ import {
   PixelIcon,
   PixelInput,
   PixelModal,
+  UserAvatar,
   cn,
 } from '@/components/ui';
 
@@ -81,7 +81,6 @@ export default function LobbyPage() {
   if (!user) return null;
 
   const rankTier = getRankTier(user.elo);
-  const avatar = AVATARS.find((a) => a.id === user.avatarId) ?? AVATARS[0]!;
 
   const handleJoinRankedQueue = () => {
     setQueueSeconds(0);
@@ -167,9 +166,12 @@ export default function LobbyPage() {
       {/* Open Player Header Strip */}
       <section className="animate-reveal flex flex-wrap items-center justify-between gap-6 border-b border-white/[0.08] pb-8">
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.12] bg-[#1A1C20] text-xl">
-            <span aria-hidden="true">{avatar.glyph}</span>
-          </div>
+          <UserAvatar
+            avatarId={user.avatarId}
+            avatarUrl={user.avatarUrl}
+            username={user.username}
+            size="lg"
+          />
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="font-display text-2xl font-semibold tracking-tight text-[#F0F2F5]">

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { Difficulty, PrivateRoom } from '@/types';
 import {
-  AVATARS,
   DIFFICULTY_CONFIG,
   DIFFICULTY_LIST,
   PRIVATE_ROOM_MAX_MINUTES,
@@ -19,6 +18,7 @@ import {
   PixelCard,
   PixelIcon,
   PixelInput,
+  UserAvatar,
 } from '@/components/ui';
 
 export function PrivateRoomView({ code }: { code: string }) {
@@ -289,17 +289,19 @@ export function PrivateRoomView({ code }: { code: string }) {
                 );
               }
 
-              const avatar =
-                AVATARS.find((a) => a.id === player.avatarId) ?? AVATARS[0]!;
               return (
                 <div
                   key={player.userId}
                   className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#131416] p-4 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.1] bg-[#1A1C20] text-lg">
-                      {avatar.glyph}
-                    </span>
+                    <UserAvatar
+                      avatarId={player.avatarId}
+                      avatarUrl={player.avatarUrl}
+                      username={player.username}
+                      size="md"
+                      tone={player.isHost ? 'primary' : 'default'}
+                    />
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-[#F0F2F5]">

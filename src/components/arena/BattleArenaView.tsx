@@ -82,9 +82,10 @@ export function BattleArenaView({
 
   if (!session.battleInfo) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0B0D14]">
-        <p className="font-pixel text-sm text-[#38BDF8]">
-          CARREGANDO ARENA 1V1...
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#131416]">
+        <span className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#4C7EFF]/30 border-t-[#4C7EFF]" />
+        <p className="text-xs font-medium text-[#98A0AD]">
+          Carregando arena 1v1...
         </p>
       </div>
     );
@@ -100,7 +101,7 @@ export function BattleArenaView({
   };
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#0B0D14]">
+    <div className="flex h-screen flex-col overflow-hidden bg-[#131416]">
       <BattleHUD
         mode={session.battleInfo.mode}
         difficulty={session.battleInfo.difficulty}
@@ -118,13 +119,15 @@ export function BattleArenaView({
         onSendEmote={session.handleSendEmote}
         onTimeout={session.handleTimeout}
         onRequestForfeit={() => setForfeitModalOpen(true)}
-        onSimulateDisconnect={() => session.handleSimulateDisconnect('opponent')}
+        onSimulateDisconnect={() =>
+          session.handleSimulateDisconnect('opponent')
+        }
       />
 
       {/* Split-Screen Arena */}
       <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-12">
         {/* Left: Problem Statement */}
-        <div className="min-h-0 overflow-hidden border-b-2 border-[#2A3248] lg:col-span-5 lg:border-b-0 lg:border-r-2">
+        <div className="min-h-0 overflow-hidden border-b border-white/[0.08] lg:col-span-5 lg:border-b-0 lg:border-r">
           <ProblemPanel problem={session.battleInfo.problem} />
         </div>
 
@@ -168,17 +171,21 @@ export function BattleArenaView({
       <PixelModal
         open={forfeitModalOpen}
         onClose={() => setForfeitModalOpen(false)}
-        title="DESISTIR DA PARTIDA?"
+        title="Desistir da partida?"
         description="Se você desistir agora, seu adversário vencerá imediatamente e você perderá ELO caso seja uma partida ranqueada."
       >
-        <div className="flex justify-end gap-3 pt-2">
+        <div className="flex justify-end gap-2.5 pt-2">
           <PixelButton
             variant="secondary"
             onClick={() => setForfeitModalOpen(false)}
           >
-            Continuar Lutando
+            Continuar lutando
           </PixelButton>
-          <PixelButton variant="danger" pixelFont onClick={handleConfirmForfeit}>
+          <PixelButton
+            variant="danger"
+            pixelFont
+            onClick={handleConfirmForfeit}
+          >
             Confirmar Desistência
           </PixelButton>
         </div>

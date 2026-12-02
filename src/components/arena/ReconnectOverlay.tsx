@@ -27,34 +27,37 @@ export function ReconnectOverlay({
       role="alertdialog"
       aria-modal="true"
       aria-label="Janela de reconexão de 60 segundos"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#05060A]/80 p-4 backdrop-blur-[2px]"
+      className="animate-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
     >
-      <PixelCard variant="danger" className="w-full max-w-md space-y-4 text-center">
+      <PixelCard
+        variant="danger"
+        className="animate-modal-panel w-full max-w-md space-y-5 text-center"
+      >
         <div className="flex justify-center">
-          <span className="flex h-12 w-12 items-center justify-center border-2 border-[#EF4444] bg-[#EF4444]/15 text-[#F87171]">
-            <PixelIcon name="wifi-off" size={24} />
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#F05A5A]/35 bg-[#F05A5A]/15 text-[#FF8585]">
+            <PixelIcon name="wifi-off" size={22} />
           </span>
         </div>
 
-        <PixelBadge variant="red">CONEXÃO INTERROMPIDA</PixelBadge>
+        <PixelBadge variant="red">Conexão interrompida</PixelBadge>
 
-        <h2 className="font-pixel text-lg text-[#F1F5F9]">
+        <h2 className="font-display text-xl font-semibold tracking-tight text-[#F0F2F5]">
           {isSelfDisconnected
-            ? 'RECONECTANDO À ARENA...'
-            : `${opponentName.toUpperCase()} DESCONECTOU`}
+            ? 'Reconectando à arena...'
+            : `${opponentName} desconectou`}
         </h2>
 
-        <p className="text-sm text-[#94A3B8]">
+        <p className="text-sm leading-relaxed text-[#98A0AD]">
           {isSelfDisconnected
             ? 'Sua conexão caiu. Se não reconectar dentro da janela de tolerância, você perderá por W.O.'
             : 'Aguardando reconexão do adversário. Caso o tempo zere, você vencerá automaticamente por W.O.'}
         </p>
 
-        <div className="border-2 border-[#EF4444] bg-[#0B0D14] py-4">
-          <p className="text-[11px] uppercase tracking-wider text-[#94A3B8]">
+        <div className="rounded-xl border border-[#F05A5A]/30 bg-[#131416] py-4">
+          <p className="text-xs text-[#98A0AD]">
             Tempo restante antes de W.O.
           </p>
-          <p className="mt-1 font-pixel text-3xl text-[#F87171]">
+          <p className="mt-1 font-mono text-3xl font-semibold text-[#FF8585] tabular-nums">
             {reconnectState.remainingSeconds}s
           </p>
         </div>

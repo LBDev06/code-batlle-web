@@ -33,16 +33,16 @@ export const BattleTimer = React.memo(function BattleTimer({
       aria-label={`Tempo restante: ${formatCountdown(remainingSeconds)}`}
       data-alert={isAlert ? 'true' : 'false'}
       className={cn(
-        'inline-flex items-center gap-2 border-2 px-3 py-1.5 font-pixel text-base tracking-wider transition-colors',
+        'inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-sm font-semibold tracking-tight tabular-nums transition-all duration-300',
         isAlert
-          ? 'border-[#EF4444] bg-[#EF4444]/15 text-[#F87171] animate-pixel-alert'
-          : 'border-[#3D4966] bg-[#0B0D14] text-[#F1F5F9]',
+          ? 'border-[#F05A5A]/70 bg-[#F05A5A]/15 text-[#FF8585] animate-timer-alert'
+          : 'border-white/[0.1] bg-[#131416] text-[#F0F2F5]',
       )}
     >
       <PixelIcon
         name="clock"
-        size={15}
-        className={isAlert ? 'text-[#F87171]' : 'text-[#38BDF8]'}
+        size={14}
+        className={isAlert ? 'text-[#FF8585]' : 'text-[#7CA3FF]'}
       />
       <span>{formatCountdown(remainingSeconds)}</span>
     </div>

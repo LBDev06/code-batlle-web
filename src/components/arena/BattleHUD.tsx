@@ -79,8 +79,8 @@ export function BattleHUD({
   const diffMeta = DIFFICULTY_CONFIG[difficulty];
 
   return (
-    <header className="relative border-b-2 border-[#2A3248] bg-[#131722] px-3 py-2.5 sm:px-4">
-      {/* Floating pixel emotes overlay */}
+    <header className="relative border-b border-white/[0.08] bg-[#16181C] px-3 py-2.5 sm:px-5">
+      {/* Floating emotes overlay */}
       <div
         aria-live="polite"
         className="pointer-events-none fixed right-6 top-24 z-40 flex flex-col items-end gap-2"
@@ -90,12 +90,12 @@ export function BattleHUD({
           return (
             <div
               key={item.id}
-              className="animate-emote-float flex items-center gap-2 border-2 border-[#38BDF8] bg-[#131722] px-3 py-1.5 pixel-shadow-sm"
+              className="animate-emote-float flex items-center gap-2 rounded-full border border-[#4C7EFF]/35 bg-[#1F222A]/95 px-3.5 py-1.5 shadow-lg backdrop-blur-md"
             >
-              <span className="font-pixel text-xs text-[#F1F5F9]">
+              <span className="font-mono text-xs font-semibold text-[#F0F2F5]">
                 {def?.symbol ?? item.emoteId}
               </span>
-              <span className="text-xs text-[#94A3B8]">{item.senderName}</span>
+              <span className="text-xs text-[#98A0AD]">{item.senderName}</span>
             </div>
           );
         })}
@@ -104,15 +104,16 @@ export function BattleHUD({
       <div className="mx-auto grid max-w-[1600px] items-center gap-3 lg:grid-cols-12">
         {/* Player 1 (You) */}
         <div className="flex items-center gap-3 lg:col-span-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[#38BDF8] bg-[#0B0D14] text-base">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#4C7EFF]/40 bg-[#4C7EFF]/10 text-base">
             <span aria-hidden="true">{userAvatar.glyph}</span>
           </div>
           <div className="min-w-0 flex-1">
-            <div className="mb-0.5 flex items-center gap-2">
-              <span className="truncate text-xs font-semibold text-[#38BDF8]">
-                {currentUser.username} (Você)
+            <div className="mb-1 flex items-center gap-2">
+              <span className="truncate text-xs font-semibold text-[#F0F2F5]">
+                {currentUser.username}{' '}
+                <span className="font-normal text-[#7CA3FF]">(Você)</span>
               </span>
-              <span className="font-mono text-[11px] text-[#64748B]">
+              <span className="font-mono text-[11px] text-[#666F7D] tabular-nums">
                 {currentUser.elo}
               </span>
             </div>
@@ -128,7 +129,7 @@ export function BattleHUD({
 
         {/* Center Timer + Mode + Emotes */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 lg:col-span-4">
-          <div className="flex flex-col items-center gap-1">
+          <div className="flex flex-col items-center gap-1.5">
             <div className="flex items-center gap-1.5">
               <PixelBadge variant={mode === 'RANKED' ? 'cyan' : 'purple'}>
                 {mode === 'RANKED' ? 'Ranqueada' : 'Privada'}
@@ -154,8 +155,8 @@ export function BattleHUD({
         {/* Player 2 (Opponent) + Actions */}
         <div className="flex items-center gap-3 lg:col-span-4">
           <div className="min-w-0 flex-1">
-            <div className="mb-0.5 flex items-center justify-between gap-2">
-              <span className="truncate text-xs font-semibold text-[#C084FC]">
+            <div className="mb-1 flex items-center justify-between gap-2">
+              <span className="truncate text-xs font-semibold text-[#F0F2F5]">
                 {opponent?.username ?? 'Oponente'}
               </span>
               <PixelBadge variant={statusMeta.variant} pixelFont={false}>
@@ -171,7 +172,7 @@ export function BattleHUD({
             />
           </div>
 
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[#A855F7] bg-[#0B0D14] text-base">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#A47CF3]/40 bg-[#A47CF3]/10 text-base">
             <span aria-hidden="true">{opponentAvatar.glyph}</span>
           </div>
 

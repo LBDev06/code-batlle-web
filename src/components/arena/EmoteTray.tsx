@@ -32,8 +32,8 @@ export function EmoteTray({
   return (
     <div
       role="group"
-      aria-label="Reações rápidas pixeladas"
-      className="flex items-center gap-1 border border-[#2A3248] bg-[#0B0D14] p-1"
+      aria-label="Reações rápidas"
+      className="flex items-center gap-0.5 rounded-full border border-white/[0.08] bg-[#131416] p-1"
     >
       {EMOTES.map((emote) => (
         <button
@@ -44,10 +44,12 @@ export function EmoteTray({
           disabled={disabled || isCoolingDown}
           onClick={() => onSendEmote(emote.id)}
           className={cn(
-            'px-2 py-1 text-xs transition-colors cursor-pointer border border-transparent',
-            emote.id === 'gg' ? 'font-pixel text-[10px] text-[#38BDF8]' : '',
-            'hover:border-[#38BDF8] hover:bg-[#1A2030]',
-            'disabled:opacity-40 disabled:cursor-not-allowed',
+            'flex h-7 min-w-7 items-center justify-center rounded-full px-2 text-xs transition-all duration-150 cursor-pointer active:scale-90',
+            emote.id === 'gg'
+              ? 'font-mono text-[11px] font-semibold text-[#7CA3FF]'
+              : '',
+            'hover:bg-white/[0.08]',
+            'disabled:opacity-35 disabled:cursor-not-allowed disabled:active:scale-100',
           )}
         >
           {emote.symbol}

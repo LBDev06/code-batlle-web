@@ -9,8 +9,8 @@ import { PixelButton, PixelIcon } from '@/components/ui';
 const MonacoEditor = dynamic(() => import('@monaco-editor/react'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full min-h-[300px] items-center justify-center bg-[#0B0D14] font-mono text-xs text-[#64748B]">
-      Inicializando Monaco Editor...
+    <div className="flex h-full min-h-[300px] items-center justify-center bg-[#131416] font-mono text-xs text-[#666F7D]">
+      Inicializando editor...
     </div>
   ),
 });
@@ -35,15 +35,12 @@ export const CodeEditor = React.memo(function CodeEditor({
   const langDef = getLanguageDefinition(language);
 
   return (
-    <div className="flex h-full flex-col bg-[#0B0D14]">
+    <div className="flex h-full flex-col bg-[#131416]">
       {/* Editor Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#2A3248] bg-[#1A2030] px-3 py-2">
-        <div className="flex items-center gap-2">
-          <PixelIcon name="code" size={14} className="text-[#38BDF8]" />
-          <label
-            htmlFor="arena-language-select"
-            className="sr-only"
-          >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#181A1F] px-3.5 py-2">
+        <div className="flex items-center gap-2.5">
+          <PixelIcon name="code" size={14} className="text-[#7CA3FF]" />
+          <label htmlFor="arena-language-select" className="sr-only">
             Linguagem de programação
           </label>
           <select
@@ -54,7 +51,7 @@ export const CodeEditor = React.memo(function CodeEditor({
             onChange={(e) =>
               onLanguageChange(e.target.value as SupportedLanguage)
             }
-            className="rounded-none border border-[#3D4966] bg-[#0B0D14] px-2.5 py-1 font-mono text-xs text-[#F1F5F9] focus:border-[#38BDF8] focus:outline-none"
+            className="rounded-lg border border-white/[0.1] bg-[#131416] px-2.5 py-1 font-mono text-xs text-[#F0F2F5] transition-colors hover:border-white/[0.18] focus:border-[#4C7EFF]/80 focus:outline-none"
           >
             {SUPPORTED_LANGUAGES.map((lang) => (
               <option key={lang.id} value={lang.id}>
@@ -62,7 +59,7 @@ export const CodeEditor = React.memo(function CodeEditor({
               </option>
             ))}
           </select>
-          <span className="font-mono text-[11px] text-[#64748B]">
+          <span className="font-mono text-[11px] text-[#666F7D]">
             solution.{langDef.fileExtension}
           </span>
         </div>
@@ -74,7 +71,7 @@ export const CodeEditor = React.memo(function CodeEditor({
           onClick={onResetCode}
         >
           <PixelIcon name="refresh" size={13} />
-          Resetar Código
+          Resetar código
         </PixelButton>
       </div>
 
@@ -95,7 +92,7 @@ export const CodeEditor = React.memo(function CodeEditor({
             scrollBeyondLastLine: false,
             automaticLayout: true,
             tabSize: 2,
-            padding: { top: 12, bottom: 12 },
+            padding: { top: 14, bottom: 14 },
           }}
         />
       </div>

@@ -168,13 +168,20 @@ export function useBattleSession({
       }),
     ];
 
+    const stableUser: BattlePlayerBrief = {
+      userId: currentUser.userId,
+      username: currentUser.username,
+      avatarId: currentUser.avatarId,
+      elo: currentUser.elo,
+    };
+
     socket.startBattle({
       matchId,
       mode,
       difficulty,
       durationMinutes:
         durationMinutes ?? DIFFICULTY_CONFIG[difficulty].rankedDurationMinutes,
-      currentUser,
+      currentUser: stableUser,
       opponent,
     });
 

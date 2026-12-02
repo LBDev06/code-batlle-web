@@ -34,112 +34,129 @@ interface PixelIconProps {
 const ICON_PATHS: Record<PixelIconName, React.ReactNode> = {
   swords: (
     <>
-      <path d="M3 3h4v2H5v2H3V3zm14 0h4v4h-2V5h-2V3z" />
-      <path d="M7 5h2v2H7V5zm2 2h2v2H9V7zm2 2h2v2h-2V9zm2 2h2v2h-2v-2zm2 2h2v2h-2v-2z" />
-      <path d="M15 5h2v2h-2V5zm-2 2h2v2h-2V7zm-4 4h2v2H9v-2zm-2 2h2v2H7v-2z" />
-      <path d="M3 17h4v2H5v2H3v-4zm14 2h4v2h-4v-2zm2-2h2v2h-2v-2zM5 15h2v2H5v-2zm12 0h2v2h-2v-2z" />
+      <path d="M14.5 17.5 3 6V3h3l11.5 11.5" />
+      <path d="M13 19l6-6" />
+      <path d="M16 16l4 4" />
+      <path d="M19 21l2-2" />
+      <path d="M14.5 6.5 18 3h3v3l-3.5 3.5" />
+      <path d="M5 14l4 4" />
+      <path d="M7 17l-3 3" />
+      <path d="M3 19l2 2" />
     </>
   ),
   trophy: (
     <>
-      <path d="M6 3h12v7h-2v2h-2v2h-4v-2H8v-2H6V3zm-3 2h3v4H3V5zm15 0h3v4h-3V5z" />
-      <path d="M10 14h4v3h-4v-3zM7 17h10v2H7v-2zM5 19h14v2H5v-2z" />
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+      <path d="M4 22h16" />
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
     </>
   ),
   clock: (
     <>
-      <path d="M7 2h10v2H7V2zm0 18h10v2H7v-2zM2 7h2v10H2V7zm18 0h2v10h-2V7z" />
-      <path d="M4 4h3v3H4V4zm13 0h3v3h-3V4zM4 17h3v3H4v-3zm13 0h3v3h-3v-3z" />
-      <path d="M11 6h2v7h-2V6zm2 5h4v2h-4v-2z" />
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M12 7v5l3.5 2" />
     </>
   ),
   code: (
     <>
-      <path d="M8 6h2v2H8V6zM6 8h2v2H6V8zm-2 2h2v4H4v-4zm2 4h2v2H6v-2zm2 2h2v2H8v-2z" />
-      <path d="M14 6h2v2h-2V6zm2 2h2v2h-2V8zm2 2h2v4h-2v-4zm-2 4h2v2h-2v-2zm-2 2h2v2h-2v-2z" />
-      <path d="M11 5h2v14h-2V5z" />
+      <polyline points="8 6 2 12 8 18" />
+      <polyline points="16 6 22 12 16 18" />
+      <line x1="13.5" y1="4.5" x2="10.5" y2="19.5" />
     </>
   ),
-  play: <path d="M6 4h3v2h3v2h3v2h3v4h-3v2h-3v2H9v2H6V4z" />,
+  play: <polygon points="6.5 4.5 19.5 12 6.5 19.5 6.5 4.5" />,
   send: (
     <>
-      <path d="M3 4h4v2h4v2h4v2h6v4h-6v2h-4v2H7v2H3v-6h6v-4H3V4z" />
+      <path d="M21 3 10 14" />
+      <path d="M21 3 14.5 21 10 14 3 9.5 21 3Z" />
     </>
   ),
   copy: (
     <>
-      <path d="M8 3h11v13H8V3zm2 2v9h7V5h-7z" />
-      <path d="M5 7h2v12h9v2H5V7z" />
+      <rect x="9" y="9" width="12" height="12" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
     </>
   ),
-  check: <path d="M19 5h2v2h-2V5zm-2 2h2v2h-2V7zm-2 2h2v2h-2V9zm-2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm-2 2h2v2H9v-2zm-2-2h2v2H7v-2zm-2-2h2v2H5v-2z" />,
+  check: <polyline points="20 6 9 17 4 12" />,
   alert: (
     <>
-      <path d="M10 3h4v2h-4V3zM8 5h2v4H8V5zm6 0h2v4h-2V5zM6 9h2v4H6V9zm10 0h2v4h-2V9zM4 13h2v6H4v-6zm14 0h2v6h-2v-6zM4 19h16v2H4v-2z" />
-      <path d="M11 8h2v6h-2V8zm0 8h2v2h-2v-2z" />
+      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none" />
     </>
   ),
   user: (
     <>
-      <path d="M9 3h6v2h2v4h-2v2H9V9H7V5h2V3z" />
-      <path d="M6 13h12v2h2v6H4v-6h2v-2z" />
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
     </>
   ),
   users: (
     <>
-      <path d="M6 4h5v5H6V4zm8 1h4v4h-4V5z" />
-      <path d="M3 12h11v7H3v-7zm12 1h6v6h-6v-6z" />
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+      <path d="M16 4.7a3.5 3.5 0 0 1 0 6.6" />
+      <path d="M21.5 20a6.5 6.5 0 0 0-4.5-6.2" />
     </>
   ),
   shield: (
-    <>
-      <path d="M4 3h16v8h-2v4h-2v3h-2v2h-4v-2H8v-3H6v-4H4V3zm2 2v5h2v4h2v3h4v-3h2v-4h2V5H6z" />
-    </>
+    <path d="M12 2.5 4.5 5.5v6c0 5 3.2 8.5 7.5 10 4.3-1.5 7.5-5 7.5-10v-6L12 2.5Z" />
   ),
   lock: (
     <>
-      <path d="M8 3h8v2H8V3zM6 5h2v5H6V5zm10 0h2v5h-2V5z" />
-      <path d="M4 10h16v11H4V10zm7 4v3h2v-3h-2z" />
+      <rect x="4.5" y="11" width="15" height="10" rx="2.5" />
+      <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
     </>
   ),
   flag: (
     <>
-      <path d="M5 3h2v18H5V3z" />
-      <path d="M7 4h12v8H7V4zm2 2v4h8V6H9z" />
+      <path d="M5 21V4" />
+      <path d="M5 4h12l-2 4.5 2 4.5H5" />
     </>
   ),
   logout: (
     <>
-      <path d="M3 3h10v3h-2V5H5v14h6v-1h2v3H3V3z" />
-      <path d="M14 7h2v2h2v2h3v2h-3v2h-2v2h-2v-3H9v-4h5V7z" />
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <polyline points="16 17 21 12 16 7" />
+      <line x1="21" y1="12" x2="9" y2="12" />
     </>
   ),
   refresh: (
     <>
-      <path d="M7 4h10v2H7V4zM5 6h2v4H5V6zm12 0h2v2h-2V6zm-1 2h4v2h-4V8z" />
-      <path d="M7 18h10v2H7v-2zm10-4h2v4h-2v-4zM5 16h2v2H5v-2zm-1-2h4v2H4v-2z" />
+      <path d="M20 11a8 8 0 0 0-14.9-3" />
+      <polyline points="4 4 4.8 8.2 9 7.4" />
+      <path d="M4 13a8 8 0 0 0 14.9 3" />
+      <polyline points="20 20 19.2 15.8 15 16.6" />
     </>
   ),
-  bolt: <path d="M12 2h4v4h-2v4h5v3h-3v3h-3v3h-3v3H8v-6h2v-3H5v-3h3V6h2V2h2z" />,
+  bolt: <polygon points="13 2 4 14 11.5 14 10.5 22 20 10 12.5 10 13 2" />,
   terminal: (
     <>
-      <path d="M2 4h20v16H2V4zm2 2v12h16V6H4z" />
-      <path d="M6 9h2v2H6V9zm2 2h2v2H8v-2zm-2 2h2v2H6v-2zm6 1h6v2h-6v-2z" />
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <polyline points="7.5 10 10.5 12.5 7.5 15" />
+      <line x1="12.5" y1="15" x2="16.5" y2="15" />
     </>
   ),
   close: (
-    <path d="M5 5h3v3H5V5zm3 3h3v3H8V8zm3 3h2v2h-2v-2zm2-3h3v3h-3V8zm3-3h3v3h-3V5zM8 13h3v3H8v-3zm-3 3h3v3H5v-3zm8-3h3v3h-3v-3zm3 3h3v3h-3v-3z" />
+    <>
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </>
   ),
-  'chevron-right': (
-    <path d="M8 5h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H8v-3h2v-2h2v-4h-2V8H8V5z" />
-  ),
-  'chevron-left': (
-    <path d="M13 5h3v3h-2v2h-2v4h2v2h2v3h-3v-2h-2v-2H9v-2H7v-2h2V9h2V7h2V5z" />
-  ),
+  'chevron-right': <polyline points="9 6 15 12 9 18" />,
+  'chevron-left': <polyline points="15 6 9 12 15 18" />,
   'wifi-off': (
     <>
-      <path d="M3 4h2v2H3V4zm2 2h2v2H5V6zm2 2h2v2H7V8zm2 2h2v2H9v-2zm2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm2 2h2v2h-2v-2z" />
-      <path d="M8 6h8v2H8V6zm-4 4h4v2H4v-2zm12 0h4v2h-4v-2zm-5 7h2v2h-2v-2z" />
+      <line x1="2" y1="2" x2="22" y2="22" />
+      <path d="M8.5 16.5a5 5 0 0 1 7 0" />
+      <path d="M2 8.82a15 15 0 0 1 4.17-2.65" />
+      <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76" />
+      <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68" />
+      <path d="M5 13a10 10 0 0 1 5.24-2.76" />
+      <circle cx="12" cy="20" r="0.8" fill="currentColor" stroke="none" />
     </>
   ),
 };
@@ -150,7 +167,11 @@ export function PixelIcon({ name, size = 16, className }: PixelIconProps) {
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={cn('inline-block shrink-0', className)}
     >

@@ -9,10 +9,14 @@ export interface PixelCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const VARIANT_CLASSES: Record<PixelCardVariant, string> = {
-  default: 'bg-[#131722] border-2 border-[#2A3248] pixel-shadow',
-  elevated: 'bg-[#1A2030] border-2 border-[#3D4966] pixel-shadow',
-  highlight: 'bg-[#131722] border-2 border-[#38BDF8]/70 pixel-shadow',
-  danger: 'bg-[#131722] border-2 border-[#EF4444]/80 pixel-shadow',
+  default:
+    'bg-[#1A1C20] border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]',
+  elevated:
+    'bg-[#1F2228] border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_40px_-20px_rgba(0,0,0,0.6)]',
+  highlight:
+    'bg-[#1A1D24] border border-[#4C7EFF]/30 shadow-[inset_0_1px_0_rgba(76,126,255,0.14),0_16px_40px_-24px_rgba(76,126,255,0.22)]',
+  danger:
+    'bg-[#1D1719] border border-[#F05A5A]/35 shadow-[inset_0_1px_0_rgba(240,90,90,0.12)]',
 };
 
 export function PixelCard({
@@ -25,9 +29,9 @@ export function PixelCard({
   return (
     <div
       className={cn(
-        'rounded-none',
+        'rounded-2xl transition-colors duration-200',
         VARIANT_CLASSES[variant],
-        !noPadding && 'p-5',
+        !noPadding && 'p-6',
         className,
       )}
       {...props}

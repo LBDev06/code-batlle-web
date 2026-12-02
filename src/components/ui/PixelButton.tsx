@@ -22,23 +22,23 @@ export interface PixelButtonProps
 
 const VARIANT_CLASSES: Record<PixelButtonVariant, string> = {
   primary:
-    'bg-[#38BDF8] text-[#0B0D14] border-2 border-[#7DD3FC] pixel-shadow-cyan hover:bg-[#7DD3FC] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+    'bg-[#4C7EFF] text-white border border-[#6E97FF]/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_14px_-4px_rgba(76,126,255,0.45)] hover:bg-[#5E8BFF] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_-4px_rgba(76,126,255,0.55)]',
   emerald:
-    'bg-[#22C55E] text-[#0B0D14] border-2 border-[#4ADE80] pixel-shadow-emerald hover:bg-[#4ADE80] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+    'bg-[#2ECC8F] text-[#0E1713] border border-[#56DCA8]/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_4px_14px_-4px_rgba(46,204,143,0.4)] hover:bg-[#3FD89D]',
   purple:
-    'bg-[#A855F7] text-[#F1F5F9] border-2 border-[#C084FC] pixel-shadow-purple hover:bg-[#C084FC] hover:text-[#0B0D14] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+    'bg-[#A47CF3] text-[#110D1B] border border-[#BCA0F8]/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_-4px_rgba(164,124,243,0.4)] hover:bg-[#B390F6]',
   secondary:
-    'bg-[#1A2030] text-[#F1F5F9] border-2 border-[#2A3248] pixel-shadow-sm hover:border-[#38BDF8] hover:text-[#38BDF8] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none',
+    'bg-[#22252B] text-[#F0F2F5] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:bg-[#2A2E36] hover:border-white/[0.18]',
   danger:
-    'bg-[#EF4444] text-[#F1F5F9] border-2 border-[#F87171] pixel-shadow-red hover:bg-[#F87171] hover:text-[#0B0D14] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+    'bg-[#F05A5A]/15 text-[#FF8080] border border-[#F05A5A]/35 hover:bg-[#F05A5A] hover:text-white hover:border-[#F05A5A]',
   ghost:
-    'bg-transparent text-[#94A3B8] border-2 border-transparent hover:border-[#2A3248] hover:bg-[#131722] hover:text-[#F1F5F9]',
+    'bg-transparent text-[#98A0AD] border border-transparent hover:bg-white/[0.06] hover:text-[#F0F2F5]',
 };
 
 const SIZE_CLASSES: Record<PixelButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-xs gap-1.5',
-  md: 'px-4 py-2.5 text-sm gap-2',
-  lg: 'px-6 py-3 text-base gap-2.5',
+  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg',
+  md: 'h-10 px-4 text-sm gap-2 rounded-lg',
+  lg: 'h-11 px-5 text-sm gap-2 rounded-xl',
 };
 
 export const PixelButton = React.forwardRef<HTMLButtonElement, PixelButtonProps>(
@@ -66,11 +66,12 @@ export const PixelButton = React.forwardRef<HTMLButtonElement, PixelButtonProps>
         disabled={isDisabled}
         aria-busy={loading || undefined}
         className={cn(
-          'inline-flex items-center justify-center rounded-none font-semibold tracking-wide transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]',
-          'disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-x-0 disabled:translate-y-0',
+          'inline-flex items-center justify-center font-medium transition-all duration-200 ease-out cursor-pointer select-none',
+          'active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7EFF]',
+          'disabled:opacity-45 disabled:cursor-not-allowed disabled:active:scale-100',
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
-          pixelFont && 'font-pixel uppercase tracking-wider',
+          pixelFont && 'font-display font-semibold tracking-[-0.01em]',
           fullWidth && 'w-full',
           className,
         )}
@@ -79,7 +80,7 @@ export const PixelButton = React.forwardRef<HTMLButtonElement, PixelButtonProps>
         {loading ? (
           <>
             <span
-              className="inline-block h-3.5 w-3.5 animate-spin border-2 border-current border-t-transparent"
+              className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
               aria-hidden="true"
             />
             <span>Carregando...</span>

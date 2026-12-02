@@ -40,7 +40,7 @@ export function PixelModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#05060A]/80 p-4 backdrop-blur-[2px]"
+      className="animate-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
       onClick={closeable ? onClose : undefined}
     >
       <div
@@ -50,22 +50,22 @@ export function PixelModal({
         aria-describedby={description ? 'pixel-modal-description' : undefined}
         onClick={(event) => event.stopPropagation()}
         className={cn(
-          'w-full max-w-md rounded-none border-2 border-[#3D4966] bg-[#131722] p-6 pixel-shadow',
+          'animate-modal-panel w-full max-w-md rounded-2xl border border-white/[0.12] bg-[#1A1C20] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_64px_-16px_rgba(0,0,0,0.75)]',
           className,
         )}
       >
-        <div className="mb-4 flex items-start justify-between gap-4">
+        <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h2
               id="pixel-modal-title"
-              className="font-pixel text-base uppercase tracking-wide text-[#F1F5F9]"
+              className="font-display text-lg font-semibold tracking-tight text-[#F0F2F5]"
             >
               {title}
             </h2>
             {description && (
               <p
                 id="pixel-modal-description"
-                className="mt-1 text-sm text-[#94A3B8]"
+                className="mt-1 text-sm leading-relaxed text-[#98A0AD]"
               >
                 {description}
               </p>
@@ -76,7 +76,7 @@ export function PixelModal({
               type="button"
               onClick={onClose}
               aria-label="Fechar modal"
-              className="border border-[#2A3248] p-1 text-[#94A3B8] hover:border-[#38BDF8] hover:text-[#F1F5F9] cursor-pointer"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-[#98A0AD] transition-all duration-150 hover:border-white/[0.18] hover:bg-white/[0.08] hover:text-[#F0F2F5] cursor-pointer"
             >
               <PixelIcon name="close" size={14} />
             </button>

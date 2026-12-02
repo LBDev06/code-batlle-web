@@ -13,10 +13,10 @@ export interface HpProgressBarProps {
 }
 
 const TONE_FILL: Record<HpBarTone, string> = {
-  emerald: 'bg-[#22C55E] border-[#4ADE80]',
-  cyan: 'bg-[#38BDF8] border-[#7DD3FC]',
-  purple: 'bg-[#A855F7] border-[#C084FC]',
-  amber: 'bg-[#F59E0B] border-[#FBBF24]',
+  emerald: 'bg-[#2ECC8F] shadow-[0_0_8px_rgba(46,204,143,0.35)]',
+  cyan: 'bg-[#4C7EFF] shadow-[0_0_8px_rgba(76,126,255,0.35)]',
+  purple: 'bg-[#A47CF3] shadow-[0_0_8px_rgba(164,124,243,0.35)]',
+  amber: 'bg-[#EAB34B] shadow-[0_0_8px_rgba(234,179,75,0.35)]',
 };
 
 export function HpProgressBar({
@@ -35,13 +35,13 @@ export function HpProgressBar({
   const activeTone: HpBarTone = isComplete ? 'emerald' : tone;
 
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
+    <div className={cn('flex flex-col gap-1.5', className)}>
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="truncate text-[#94A3B8]">{label}</span>
+        <span className="truncate text-[#98A0AD]">{label}</span>
         <span
           className={cn(
-            'font-pixel text-[11px]',
-            isComplete ? 'text-[#4ADE80]' : 'text-[#F1F5F9]',
+            'font-mono text-[11px] font-medium tabular-nums transition-colors duration-300',
+            isComplete ? 'text-[#48DCA3]' : 'text-[#F0F2F5]',
           )}
         >
           {clampedPassed} / {total}
@@ -54,10 +54,12 @@ export function HpProgressBar({
         aria-valuemax={total}
         aria-valuenow={clampedPassed}
         className={cn(
-          'grid gap-0.5 bg-[#0B0D14] p-0.5 border border-[#2A3248]',
-          compact ? 'h-3' : 'h-4',
+          'grid gap-1 rounded-full bg-white/[0.05] p-0.5',
+          compact ? 'h-2' : 'h-2.5',
         )}
-        style={{ gridTemplateColumns: `repeat(${segmentCount}, minmax(0, 1fr))` }}
+        style={{
+          gridTemplateColumns: `repeat(${segmentCount}, minmax(0, 1fr))`,
+        }}
       >
         {Array.from({ length: segmentCount }).map((_, index) => {
           const isFilled = index < filledSegments;
@@ -66,10 +68,8 @@ export function HpProgressBar({
               key={index}
               data-filled={isFilled ? 'true' : 'false'}
               className={cn(
-                'h-full border transition-colors duration-200',
-                isFilled
-                  ? TONE_FILL[activeTone]
-                  : 'bg-[#1A2030] border-[#2A3248]/60',
+                'h-full rounded-full transition-all duration-300 ease-out',
+                isFilled ? TONE_FILL[activeTone] : 'bg-white/[0.06]',
               )}
             />
           );

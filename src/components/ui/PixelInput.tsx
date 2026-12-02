@@ -23,7 +23,7 @@ export const PixelInput = React.forwardRef<HTMLInputElement, PixelInputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]"
+            className="text-xs font-medium text-[#98A0AD]"
           >
             {label}
           </label>
@@ -36,21 +36,23 @@ export const PixelInput = React.forwardRef<HTMLInputElement, PixelInputProps>(
             error ? errorId : helperText ? helperId : undefined
           }
           className={cn(
-            'w-full rounded-none border-2 bg-[#0B0D14] px-3 py-2.5 text-sm text-[#F1F5F9] placeholder:text-[#64748B] transition-colors',
-            'focus:outline-none focus:border-[#38BDF8]',
-            'disabled:opacity-50 disabled:cursor-not-allowed',
-            error ? 'border-[#EF4444]' : 'border-[#2A3248]',
+            'w-full rounded-lg border bg-[#131416] px-3.5 py-2.5 text-sm text-[#F0F2F5] placeholder:text-[#666F7D] transition-all duration-200',
+            'focus:outline-none focus:border-[#4C7EFF]/80 focus:ring-2 focus:ring-[#4C7EFF]/20',
+            'disabled:opacity-45 disabled:cursor-not-allowed',
+            error
+              ? 'border-[#F05A5A]/70 focus:border-[#F05A5A] focus:ring-[#F05A5A]/20'
+              : 'border-white/[0.1] hover:border-white/[0.18]',
             className,
           )}
           {...props}
         />
         {error && (
-          <p id={errorId} role="alert" className="text-xs text-[#F87171]">
+          <p id={errorId} role="alert" className="text-xs text-[#FF8585]">
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p id={helperId} className="text-xs text-[#64748B]">
+          <p id={helperId} className="text-xs text-[#666F7D]">
             {helperText}
           </p>
         )}

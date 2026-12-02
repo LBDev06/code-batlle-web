@@ -57,13 +57,20 @@ Cria uma nova conta de usuário. Valida unicidade de `username` (case-insensitiv
     "username": "pixel_dev",
     "email": "dev@example.com",
     "avatarId": "cyber-knight",
+    "avatarUrl": null,
+    "bio": "",
+    "favoriteLanguage": "typescript",
+    "location": "São Paulo, BR",
+    "githubUsername": "pixel-dev",
     "elo": 1200,
     "stats": {
       "wins": 0,
       "losses": 0,
       "draws": 0,
       "totalMatches": 0,
-      "winRate": 0
+      "winRate": 0,
+      "currentWinStreak": 0,
+      "bestWinStreak": 0
     },
     "createdAt": "2026-01-01T12:00:00.000Z"
   }
@@ -111,16 +118,28 @@ Retorna perfil autenticado, ELO atual e estatísticas agregadas.
 - **Response (`200 OK`)**: Objeto `UserProfile`.
 
 #### `PATCH /api/users/me`
-Atualiza dados do perfil (`username`, `email` de recuperação, `avatarId`).
+Atualiza dados do perfil (`username`, `email` de recuperação, `avatarId`, `bio`, `favoriteLanguage`, `location`, `githubUsername`).
 - **Request**:
 ```json
 {
   "username": "pixel_dev_pro",
   "email": "novo@example.com",
-  "avatarId": "neon-mage"
+  "avatarId": "neon-mage",
+  "bio": "Focado em grafos, DP e duelos 1v1.",
+  "favoriteLanguage": "typescript",
+  "location": "São Paulo, BR",
+  "githubUsername": "pixel-dev"
 }
 ```
 - **Response (`200 OK`)**: Objeto `UserProfile` atualizado.
+
+#### `POST /api/users/me/avatar`
+Envia uma foto de perfil personalizada (`multipart/form-data`, campo `avatar`). Aceita `image/jpeg`, `image/png`, `image/webp` e `image/gif` até `2 MB`.
+- **Response (`200 OK`)**: Objeto `UserProfile` atualizado com `avatarUrl`.
+
+#### `DELETE /api/users/me/avatar`
+Remove a foto de perfil personalizada e retorna ao avatar padrão (`avatarId`).
+- **Response (`200 OK`)**: Objeto `UserProfile` atualizado com `avatarUrl: null`.
 
 #### `PATCH /api/users/me/password`
 Altera a senha do usuário autenticado (exige validação da senha atual).

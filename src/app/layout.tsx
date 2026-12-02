@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono, Silkscreen } from 'next/font/google';
+import { SessionProvider } from '@/stores/session-store';
 import './globals.css';
 
 const silkscreen = Silkscreen({
@@ -38,7 +39,7 @@ export default function RootLayout({
       className={`${silkscreen.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-[#0B0D14] text-[#F1F5F9] font-sans antialiased selection:bg-[#38BDF8]/30 selection:text-[#F1F5F9]">
-        {children}
+        <SessionProvider>{children}</SessionProvider>
       </body>
     </html>
   );

@@ -172,6 +172,7 @@ export function useBattleSession({
       userId: currentUser.userId,
       username: currentUser.username,
       avatarId: currentUser.avatarId,
+      avatarUrl: currentUser.avatarUrl ?? null,
       elo: currentUser.elo,
     };
 
@@ -199,6 +200,7 @@ export function useBattleSession({
     currentUser.userId,
     currentUser.username,
     currentUser.avatarId,
+    currentUser.avatarUrl,
     currentUser.elo,
     opponent,
     socketFactory,

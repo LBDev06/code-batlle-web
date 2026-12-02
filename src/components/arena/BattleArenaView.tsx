@@ -53,9 +53,10 @@ export function BattleArenaView({
       userId: user?.id ?? 'guest',
       username: user?.username ?? 'jogador',
       avatarId: user?.avatarId ?? ('cyber-knight' as const),
+      avatarUrl: user?.avatarUrl ?? null,
       elo: user?.elo ?? 1200,
     }),
-    [user?.id, user?.username, user?.avatarId, user?.elo],
+    [user?.id, user?.username, user?.avatarId, user?.avatarUrl, user?.elo],
   );
 
   const handleBattleFinished = useCallback(

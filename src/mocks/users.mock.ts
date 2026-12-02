@@ -22,31 +22,32 @@ const SEED_LEADERBOARD_PLAYERS: Array<{
   wins: number;
   losses: number;
   draws: number;
+  bestWinStreak: number;
 }> = [
-  { id: 'usr_top01', username: 'algo_master', avatarId: 'retro-crown', elo: 2210, wins: 92, losses: 18, draws: 4 },
-  { id: 'usr_top02', username: 'bit_shogun', avatarId: 'bit-ninja', elo: 2145, wins: 81, losses: 21, draws: 3 },
-  { id: 'usr_top03', username: 'neon_lambda', avatarId: 'neon-mage', elo: 2060, wins: 74, losses: 24, draws: 5 },
-  { id: 'usr_top04', username: 'rust_paladin', avatarId: 'cyber-knight', elo: 1940, wins: 66, losses: 29, draws: 2 },
-  { id: 'usr_top05', username: 'dp_wizard', avatarId: 'neon-mage', elo: 1885, wins: 61, losses: 30, draws: 4 },
-  { id: 'usr_top06', username: 'byte_ninja', avatarId: 'pixel-ghost', elo: 1810, wins: 54, losses: 28, draws: 3 },
-  { id: 'usr_top07', username: 'stack_hero', avatarId: 'arcade-bot', elo: 1765, wins: 49, losses: 26, draws: 6 },
-  { id: 'usr_top08', username: 'graph_rider', avatarId: 'bit-ninja', elo: 1710, wins: 45, losses: 29, draws: 2 },
-  { id: 'usr_top09', username: 'vim_samurai', avatarId: 'cyber-knight', elo: 1660, wins: 42, losses: 30, draws: 4 },
-  { id: 'usr_top10', username: 'hash_queen', avatarId: 'retro-crown', elo: 1615, wins: 39, losses: 27, draws: 3 },
-  { id: 'usr_top11', username: 'async_fox', avatarId: 'pixel-ghost', elo: 1570, wins: 36, losses: 28, draws: 2 },
-  { id: 'usr_top12', username: 'binary_wolf', avatarId: 'arcade-bot', elo: 1525, wins: 33, losses: 26, draws: 5 },
-  { id: 'usr_top13', username: 'pixel_dev', avatarId: 'cyber-knight', elo: 1440, wins: 19, losses: 11, draws: 2 },
-  { id: 'usr_top14', username: 'tree_walker', avatarId: 'neon-mage', elo: 1395, wins: 25, losses: 22, draws: 3 },
-  { id: 'usr_top15', username: 'regex_ghost', avatarId: 'pixel-ghost', elo: 1360, wins: 22, losses: 21, draws: 1 },
-  { id: 'usr_top16', username: 'loop_runner', avatarId: 'arcade-bot', elo: 1320, wins: 20, losses: 19, draws: 4 },
-  { id: 'usr_top17', username: 'cache_monk', avatarId: 'cyber-knight', elo: 1285, wins: 17, losses: 18, draws: 2 },
-  { id: 'usr_top18', username: 'null_slayer', avatarId: 'bit-ninja', elo: 1240, wins: 15, losses: 16, draws: 3 },
-  { id: 'usr_top19', username: 'syntax_kid', avatarId: 'pixel-ghost', elo: 1190, wins: 12, losses: 15, draws: 2 },
-  { id: 'usr_top20', username: 'git_goblin', avatarId: 'arcade-bot', elo: 1150, wins: 11, losses: 16, draws: 1 },
-  { id: 'usr_top21', username: 'array_rookie', avatarId: 'cyber-knight', elo: 1105, wins: 9, losses: 14, draws: 2 },
-  { id: 'usr_top22', username: 'debug_duck', avatarId: 'retro-crown', elo: 1055, wins: 8, losses: 15, draws: 1 },
-  { id: 'usr_top23', username: 'css_knight', avatarId: 'neon-mage', elo: 1010, wins: 6, losses: 14, draws: 2 },
-  { id: 'usr_top24', username: 'hello_worlder', avatarId: 'pixel-ghost', elo: 960, wins: 4, losses: 12, draws: 1 },
+  { id: 'usr_top01', username: 'algo_master', avatarId: 'retro-crown', elo: 2210, wins: 92, losses: 18, draws: 4, bestWinStreak: 16 },
+  { id: 'usr_top02', username: 'bit_shogun', avatarId: 'bit-ninja', elo: 2145, wins: 81, losses: 21, draws: 3, bestWinStreak: 14 },
+  { id: 'usr_top03', username: 'neon_lambda', avatarId: 'neon-mage', elo: 2060, wins: 74, losses: 24, draws: 5, bestWinStreak: 12 },
+  { id: 'usr_top04', username: 'rust_paladin', avatarId: 'cyber-knight', elo: 1940, wins: 66, losses: 29, draws: 2, bestWinStreak: 11 },
+  { id: 'usr_top05', username: 'dp_wizard', avatarId: 'neon-mage', elo: 1885, wins: 61, losses: 30, draws: 4, bestWinStreak: 10 },
+  { id: 'usr_top06', username: 'byte_ninja', avatarId: 'pixel-ghost', elo: 1810, wins: 54, losses: 28, draws: 3, bestWinStreak: 9 },
+  { id: 'usr_top07', username: 'stack_hero', avatarId: 'arcade-bot', elo: 1765, wins: 49, losses: 26, draws: 6, bestWinStreak: 8 },
+  { id: 'usr_top08', username: 'graph_rider', avatarId: 'bit-ninja', elo: 1710, wins: 45, losses: 29, draws: 2, bestWinStreak: 8 },
+  { id: 'usr_top09', username: 'vim_samurai', avatarId: 'cyber-knight', elo: 1660, wins: 42, losses: 30, draws: 4, bestWinStreak: 7 },
+  { id: 'usr_top10', username: 'hash_queen', avatarId: 'retro-crown', elo: 1615, wins: 39, losses: 27, draws: 3, bestWinStreak: 9 },
+  { id: 'usr_top11', username: 'async_fox', avatarId: 'pixel-ghost', elo: 1570, wins: 36, losses: 28, draws: 2, bestWinStreak: 6 },
+  { id: 'usr_top12', username: 'binary_wolf', avatarId: 'arcade-bot', elo: 1525, wins: 33, losses: 26, draws: 5, bestWinStreak: 6 },
+  { id: 'usr_top13', username: 'pixel_dev', avatarId: 'cyber-knight', elo: 1440, wins: 19, losses: 11, draws: 2, bestWinStreak: 7 },
+  { id: 'usr_top14', username: 'tree_walker', avatarId: 'neon-mage', elo: 1395, wins: 25, losses: 22, draws: 3, bestWinStreak: 5 },
+  { id: 'usr_top15', username: 'regex_ghost', avatarId: 'pixel-ghost', elo: 1360, wins: 22, losses: 21, draws: 1, bestWinStreak: 5 },
+  { id: 'usr_top16', username: 'loop_runner', avatarId: 'arcade-bot', elo: 1320, wins: 20, losses: 19, draws: 4, bestWinStreak: 4 },
+  { id: 'usr_top17', username: 'cache_monk', avatarId: 'cyber-knight', elo: 1285, wins: 17, losses: 18, draws: 2, bestWinStreak: 4 },
+  { id: 'usr_top18', username: 'null_slayer', avatarId: 'bit-ninja', elo: 1240, wins: 15, losses: 16, draws: 3, bestWinStreak: 4 },
+  { id: 'usr_top19', username: 'syntax_kid', avatarId: 'pixel-ghost', elo: 1190, wins: 12, losses: 15, draws: 2, bestWinStreak: 3 },
+  { id: 'usr_top20', username: 'git_goblin', avatarId: 'arcade-bot', elo: 1150, wins: 11, losses: 16, draws: 1, bestWinStreak: 3 },
+  { id: 'usr_top21', username: 'array_rookie', avatarId: 'cyber-knight', elo: 1105, wins: 9, losses: 14, draws: 2, bestWinStreak: 3 },
+  { id: 'usr_top22', username: 'debug_duck', avatarId: 'retro-crown', elo: 1055, wins: 8, losses: 15, draws: 1, bestWinStreak: 2 },
+  { id: 'usr_top23', username: 'css_knight', avatarId: 'neon-mage', elo: 1010, wins: 6, losses: 14, draws: 2, bestWinStreak: 2 },
+  { id: 'usr_top24', username: 'hello_worlder', avatarId: 'pixel-ghost', elo: 960, wins: 4, losses: 12, draws: 1, bestWinStreak: 2 },
 ];
 
 function createSeedUsers(): StoredMockUser[] {
@@ -57,6 +58,11 @@ function createSeedUsers(): StoredMockUser[] {
       username: 'pixel_dev',
       email: 'dev@codebattle.dev',
       avatarId: 'cyber-knight',
+      avatarUrl: null,
+      bio: 'Engenheiro full-stack apaixonado por algoritmos, grafos e programação dinâmica. Sempre pronto para um duelo 1v1.',
+      favoriteLanguage: 'typescript',
+      location: 'São Paulo, BR',
+      githubUsername: 'pixel-dev',
       elo: 1440,
       stats: {
         wins: 19,
@@ -267,11 +273,13 @@ export function buildLeaderboardEntries(): LeaderboardEntry[] {
       userId: seed.id,
       username: seed.username,
       avatarId: seed.avatarId,
+      avatarUrl: null,
       elo: seed.elo,
       wins: seed.wins,
       losses: seed.losses,
       draws: seed.draws,
       winRate: calculateWinRate(seed.wins, seed.losses, seed.draws),
+      bestWinStreak: seed.bestWinStreak,
     });
   }
 
@@ -281,11 +289,13 @@ export function buildLeaderboardEntries(): LeaderboardEntry[] {
       userId: p.id,
       username: p.username,
       avatarId: p.avatarId,
+      avatarUrl: p.avatarUrl ?? null,
       elo: p.elo,
       wins: p.stats.wins,
       losses: p.stats.losses,
       draws: p.stats.draws,
       winRate: p.stats.winRate,
+      bestWinStreak: p.stats.bestWinStreak,
     });
   }
 

@@ -3,9 +3,15 @@ import type {
   LeaderboardResponse,
   MatchDetail,
   MatchHistoryResponse,
+  MatchOutcome,
+  SupportedLanguage,
   UserProfile,
 } from '@/types';
-import { calculateWinRate } from '@/domain';
+import {
+  calculateWinRate,
+  updateWinStreak,
+  validateProfilePhotoFile,
+} from '@/domain';
 import {
   buildLeaderboardEntries,
   buildUserMatchHistory,
@@ -17,6 +23,10 @@ export interface UpdateProfilePayload {
   username: string;
   email: string;
   avatarId: AvatarId;
+  bio?: string;
+  favoriteLanguage?: SupportedLanguage | null;
+  location?: string;
+  githubUsername?: string;
 }
 
 export interface ChangePasswordPayload {
@@ -30,6 +40,8 @@ export interface ProfileService {
     userId: string,
     payload: UpdateProfilePayload,
   ): Promise<UserProfile>;
+  uploadAvatar(userId: string, file: File): Promise<UserProfile>;
+  removeAvatar(userId: string): Promise<UserProfile>;
   changePassword(
     userId: string,
     payload: ChangePasswordPayload,
@@ -46,6 +58,23 @@ export interface ProfileService {
   ): Promise<MatchHistoryResponse>;
   getMatchDetail(matchId: string): Promise<MatchDetail>;
   recordCompletedMatch(match: MatchDetail): Promise<void>;
+}
+
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result);
+      } else {
+        reject(new Error('Não foi possível processar a imagem selecionada.'));
+      }
+    };
+    reader.onerror = () => {
+      reject(new Error('Falha ao ler o arquivo de imagem.'));
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 export class MockProfileService implements ProfileService {
@@ -106,6 +135,57 @@ export class MockProfileService implements ProfileService {
     current.profile.email = normalizedEmail;
     current.profile.avatarId = payload.avatarId;
 
+    if (payload.bio !== undefined) {
+      current.profile.bio = payload.bio.trim();
+    }
+    if (payload.favoriteLanguage !== undefined) {
+      current.profile.favoriteLanguage = payload.favoriteLanguage;
+    }
+    if (payload.location !== undefined) {
+      current.profile.location = payload.location.trim();
+    }
+    if (payload.githubUsername !== undefined) {
+      current.profile.githubUsername = payload.githubUsername.trim();
+    }
+
+    return { ...current.profile, stats: { ...current.profile.stats } };
+  }
+
+  async uploadAvatar(userId: string, file: File): Promise<UserProfile> {
+    const db = getMockDb();
+    const current = db.users.find((u) => u.profile.id === userId);
+    if (!current) {
+      throw new ApiClientError('Usuário não encontrado.', 'USER_NOT_FOUND', 404);
+    }
+
+    const validation = validateProfilePhotoFile(file);
+    if (!validation.valid) {
+      throw new ApiClientError(validation.error, 'INVALID_AVATAR_FILE', 400, {
+        avatar: validation.error,
+      });
+    }
+
+    try {
+      const dataUrl = await readFileAsDataUrl(file);
+      current.profile.avatarUrl = dataUrl;
+      return { ...current.profile, stats: { ...current.profile.stats } };
+    } catch {
+      throw new ApiClientError(
+        'Não foi possível processar a foto enviada.',
+        'AVATAR_READ_ERROR',
+        400,
+      );
+    }
+  }
+
+  async removeAvatar(userId: string): Promise<UserProfile> {
+    const db = getMockDb();
+    const current = db.users.find((u) => u.profile.id === userId);
+    if (!current) {
+      throw new ApiClientError('Usuário não encontrado.', 'USER_NOT_FOUND', 404);
+    }
+
+    current.profile.avatarUrl = null;
     return { ...current.profile, stats: { ...current.profile.stats } };
   }
 
@@ -210,13 +290,25 @@ export class MockProfileService implements ProfileService {
       if (!stored) continue;
 
       stored.profile.elo = Math.max(100, stored.profile.elo + summary.eloDelta);
+      let outcome: MatchOutcome;
       if (match.winnerId === null) {
         stored.profile.stats.draws += 1;
+        outcome = 'DRAW';
       } else if (match.winnerId === summary.userId) {
         stored.profile.stats.wins += 1;
+        outcome = 'WIN';
       } else {
         stored.profile.stats.losses += 1;
+        outcome = 'LOSS';
       }
+
+      const nextStreaks = updateWinStreak(
+        stored.profile.stats.currentWinStreak,
+        stored.profile.stats.bestWinStreak,
+        outcome,
+      );
+      stored.profile.stats.currentWinStreak = nextStreaks.currentWinStreak;
+      stored.profile.stats.bestWinStreak = nextStreaks.bestWinStreak;
 
       stored.profile.stats.totalMatches =
         stored.profile.stats.wins +
@@ -243,6 +335,27 @@ export class LiveProfileService implements ProfileService {
     return httpRequest<UserProfile>('/api/users/me', {
       method: 'PATCH',
       body: payload,
+    });
+  }
+
+  async uploadAvatar(_userId: string, file: File): Promise<UserProfile> {
+    const validation = validateProfilePhotoFile(file);
+    if (!validation.valid) {
+      throw new ApiClientError(validation.error, 'INVALID_AVATAR_FILE', 400, {
+        avatar: validation.error,
+      });
+    }
+    const formData = new FormData();
+    formData.append('avatar', file);
+    return httpRequest<UserProfile>('/api/users/me/avatar', {
+      method: 'POST',
+      body: formData,
+    });
+  }
+
+  async removeAvatar(): Promise<UserProfile> {
+    return httpRequest<UserProfile>('/api/users/me/avatar', {
+      method: 'DELETE',
     });
   }
 

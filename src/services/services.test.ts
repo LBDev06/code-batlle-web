@@ -114,6 +114,140 @@ describe('Services Layer (Mock Implementations)', () => {
       expect(page1.totalPages).toBeGreaterThanOrEqual(3);
       expect(page1.currentUserEntry?.username).toBe('pixel_dev');
       expect(page1.currentUserEntry?.rank).toBe(13);
+      expect(page1.currentUserEntry?.bestWinStreak).toBe(7);
+    });
+
+    it('permite enviar e remover foto de perfil, editar bio e atualizar sequências de vitórias', async () => {
+      const profile = new MockProfileService();
+
+      const updated = await profile.updateProfile('usr_top13', {
+        username: 'pixel_dev',
+        email: 'dev@codebattle.dev',
+        avatarId: 'neon-mage',
+        bio: 'Competidor focado em TypeScript e estruturas de dados.',
+        favoriteLanguage: 'python',
+        location: 'Curitiba, BR',
+        githubUsername: 'pixel-coder',
+      });
+
+      expect(updated.bio).toBe(
+        'Competidor focado em TypeScript e estruturas de dados.',
+      );
+      expect(updated.favoriteLanguage).toBe('python');
+      expect(updated.location).toBe('Curitiba, BR');
+      expect(updated.githubUsername).toBe('pixel-coder');
+
+      // Rejeita formato inválido
+      const invalidFile = new File(['texto'], 'doc.txt', {
+        type: 'text/plain',
+      });
+      await expect(
+        profile.uploadAvatar('usr_top13', invalidFile),
+      ).rejects.toThrow('Formato não suportado');
+
+      // Aceita imagem válida e gera data URL
+      const pngFile = new File([new Uint8Array([137, 80, 78, 71])], 'me.png', {
+        type: 'image/png',
+      });
+      const withPhoto = await profile.uploadAvatar('usr_top13', pngFile);
+      expect(withPhoto.avatarUrl).toMatch(/^data:image\/png;base64,/);
+
+      // Remove foto e volta para null
+      const withoutPhoto = await profile.removeAvatar('usr_top13');
+      expect(withoutPhoto.avatarUrl).toBeNull();
+
+      // Registra vitórias consecutivas e derrota para validar bestWinStreak
+      const baseProblem = MOCK_PROBLEMS[0]!;
+      for (let i = 1; i <= 5; i += 1) {
+        await profile.recordCompletedMatch({
+          id: `match_streak_win_${i}`,
+          mode: 'RANKED',
+          difficulty: 'EASY',
+          reason: 'SOLVED',
+          winnerId: 'usr_top13',
+          startedAt: '2026-06-02T12:00:00.000Z',
+          finishedAt: '2026-06-02T12:05:00.000Z',
+          durationLimitSeconds: 900,
+          problem: baseProblem,
+          players: [
+            {
+              userId: 'usr_top13',
+              username: 'pixel_dev',
+              avatarId: 'neon-mage',
+              eloBefore: 1440,
+              eloDelta: 15,
+              passedTests: 6,
+              totalTests: 6,
+              submissionsCount: 1,
+              bestSubmissionElapsedSeconds: 200,
+              finalLanguage: 'typescript',
+              finalCode: baseProblem.referenceSolutions.typescript,
+            },
+            {
+              userId: 'usr_top14',
+              username: 'tree_walker',
+              avatarId: 'neon-mage',
+              eloBefore: 1400,
+              eloDelta: -15,
+              passedTests: 3,
+              totalTests: 6,
+              submissionsCount: 2,
+              bestSubmissionElapsedSeconds: 240,
+              finalLanguage: 'python',
+              finalCode: baseProblem.starterCode.python,
+            },
+          ],
+        });
+      }
+
+      const afterStreak = await profile.getProfile('usr_top13');
+      expect(afterStreak.stats.currentWinStreak).toBe(8);
+      expect(afterStreak.stats.bestWinStreak).toBe(8);
+
+      // Uma derrota zera a sequência atual mas preserva a melhor sequência
+      await profile.recordCompletedMatch({
+        id: 'match_streak_loss',
+        mode: 'RANKED',
+        difficulty: 'EASY',
+        reason: 'FORFEIT',
+        winnerId: 'usr_top14',
+        startedAt: '2026-06-02T13:00:00.000Z',
+        finishedAt: '2026-06-02T13:03:00.000Z',
+        durationLimitSeconds: 900,
+        problem: baseProblem,
+        players: [
+          {
+            userId: 'usr_top13',
+            username: 'pixel_dev',
+            avatarId: 'neon-mage',
+            eloBefore: 1515,
+            eloDelta: -18,
+            passedTests: 1,
+            totalTests: 6,
+            submissionsCount: 1,
+            bestSubmissionElapsedSeconds: 100,
+            finalLanguage: 'typescript',
+            finalCode: baseProblem.starterCode.typescript,
+          },
+          {
+            userId: 'usr_top14',
+            username: 'tree_walker',
+            avatarId: 'neon-mage',
+            eloBefore: 1400,
+            eloDelta: 18,
+            passedTests: 6,
+            totalTests: 6,
+            submissionsCount: 1,
+            bestSubmissionElapsedSeconds: 120,
+            finalLanguage: 'python',
+            finalCode: baseProblem.referenceSolutions.python,
+          },
+        ],
+      });
+
+      const afterLoss = await profile.getProfile('usr_top13');
+      expect(afterLoss.stats.currentWinStreak).toBe(0);
+      expect(afterLoss.stats.bestWinStreak).toBe(8);
     });
   });
 

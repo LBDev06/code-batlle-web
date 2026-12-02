@@ -87,6 +87,11 @@ export class MockAuthService implements AuthService {
       username: payload.username.trim(),
       email: normalizedEmail,
       avatarId: 'cyber-knight',
+      avatarUrl: null,
+      bio: '',
+      favoriteLanguage: null,
+      location: '',
+      githubUsername: '',
       elo: DEFAULT_STARTING_ELO,
       stats: {
         wins: 0,

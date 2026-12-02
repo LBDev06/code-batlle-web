@@ -45,9 +45,12 @@ export async function httpRequest<T>(
   options: HttpRequestOptions = {},
 ): Promise<T> {
   const { method = 'GET', body, token } = options;
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-  };
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+  const headers: Record<string, string> = {};
+
+  if (!isFormData) {
+    headers['Content-Type'] = 'application/json';
+  }
 
   if (token) {
     headers.Authorization = `Bearer ${token}`;
@@ -56,7 +59,12 @@ export async function httpRequest<T>(
   const response = await fetch(`${getApiUrl()}${path}`, {
     method,
     headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body:
+      body === undefined
+        ? undefined
+        : isFormData
+          ? body
+          : JSON.stringify(body),
     credentials: 'include',
   });
 

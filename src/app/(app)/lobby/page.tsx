@@ -114,6 +114,7 @@ export default function LobbyPage() {
       userId: user.id,
       username: user.username,
       avatarId: user.avatarId,
+      avatarUrl: user.avatarUrl ?? null,
       elo: user.elo,
     });
   };

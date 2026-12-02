@@ -9,7 +9,6 @@ import { registerSchema, type RegisterFormValues } from '@/domain';
 import { ApiClientError } from '@/services';
 import { useSession } from '@/stores/session-store';
 import {
-  PixelBadge,
   PixelButton,
   PixelCard,
   PixelIcon,
@@ -49,7 +48,11 @@ export default function RegisterPage() {
       if (err instanceof ApiClientError) {
         if (err.fieldErrors) {
           for (const [field, message] of Object.entries(err.fieldErrors)) {
-            if (field === 'username' || field === 'email' || field === 'password') {
+            if (
+              field === 'username' ||
+              field === 'email' ||
+              field === 'password'
+            ) {
               setError(field, { message });
             }
           }
@@ -62,13 +65,12 @@ export default function RegisterPage() {
   };
 
   return (
-    <PixelCard variant="default" className="p-6 sm:p-8">
+    <PixelCard variant="elevated" className="p-7 sm:p-8">
       <div className="mb-6">
-        <PixelBadge variant="emerald" className="mb-3">
-          NOVO DESAFIANTE
-        </PixelBadge>
-        <h1 className="font-pixel text-xl text-[#F1F5F9]">CRIAR CONTA</h1>
-        <p className="mt-1.5 text-sm text-[#94A3B8]">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-[#F0F2F5]">
+          Criar conta
+        </h1>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#98A0AD]">
           Escolha um username único e comece com 1200 ELO no ranking global.
         </p>
       </div>
@@ -76,9 +78,9 @@ export default function RegisterPage() {
       {serverError && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-2 border-2 border-[#EF4444] bg-[#EF4444]/10 p-3 text-xs text-[#F87171]"
+          className="mb-5 flex items-center gap-2.5 rounded-xl border border-[#F05A5A]/30 bg-[#F05A5A]/10 p-3.5 text-xs text-[#FF8585]"
         >
-          <PixelIcon name="alert" size={14} />
+          <PixelIcon name="alert" size={15} />
           <span>{serverError}</span>
         </div>
       )}
@@ -132,11 +134,11 @@ export default function RegisterPage() {
         </PixelButton>
       </form>
 
-      <p className="mt-5 text-center text-xs text-[#94A3B8]">
+      <p className="mt-6 text-center text-xs text-[#98A0AD]">
         Já possui conta?{' '}
         <Link
           href="/login"
-          className="font-semibold text-[#38BDF8] hover:underline"
+          className="font-medium text-[#7CA3FF] transition-colors hover:text-[#A3BFFF]"
         >
           Fazer login
         </Link>

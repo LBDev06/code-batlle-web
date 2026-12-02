@@ -9,7 +9,6 @@ import { loginSchema, type LoginFormValues } from '@/domain';
 import { ApiClientError } from '@/services';
 import { useSession } from '@/stores/session-store';
 import {
-  PixelBadge,
   PixelButton,
   PixelCard,
   PixelIcon,
@@ -59,23 +58,22 @@ function LoginFormContent() {
   };
 
   return (
-    <PixelCard variant="default" className="p-6 sm:p-8">
+    <PixelCard variant="elevated" className="p-7 sm:p-8">
       <div className="mb-6">
-        <PixelBadge variant="cyan" className="mb-3">
-          ACESSO À ARENA
-        </PixelBadge>
-        <h1 className="font-pixel text-xl text-[#F1F5F9]">ENTRAR</h1>
-        <p className="mt-1.5 text-sm text-[#94A3B8]">
-          Entre com seu username ou e-mail para disputar partidas 1v1.
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-[#F0F2F5]">
+          Entrar
+        </h1>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#98A0AD]">
+          Use seu username ou e-mail para acessar suas partidas e seu ranking.
         </p>
       </div>
 
       {serverError && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-2 border-2 border-[#EF4444] bg-[#EF4444]/10 p-3 text-xs text-[#F87171]"
+          className="mb-5 flex items-center gap-2.5 rounded-xl border border-[#F05A5A]/30 bg-[#F05A5A]/10 p-3.5 text-xs text-[#FF8585]"
         >
-          <PixelIcon name="alert" size={14} />
+          <PixelIcon name="alert" size={15} />
           <span>{serverError}</span>
         </div>
       )}
@@ -98,10 +96,10 @@ function LoginFormContent() {
           {...register('password')}
         />
 
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end pt-0.5">
           <Link
             href="/forgot-password"
-            className="text-xs font-medium text-[#38BDF8] hover:underline"
+            className="text-xs font-medium text-[#7CA3FF] transition-colors hover:text-[#A3BFFF]"
           >
             Esqueci minha senha
           </Link>
@@ -118,11 +116,13 @@ function LoginFormContent() {
         </PixelButton>
       </form>
 
-      <div className="mt-5 border-t border-[#2A3248] pt-4">
-        <div className="flex items-center justify-between gap-2 bg-[#0B0D14] border border-[#2A3248] p-3">
-          <div className="text-xs text-[#94A3B8]">
-            <p className="font-semibold text-[#F1F5F9]">Conta demo (mock)</p>
-            <p className="font-mono text-[11px]">pixel_dev / Battle123</p>
+      <div className="mt-6 border-t border-white/[0.07] pt-5">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-[#131416] p-3.5">
+          <div className="text-xs text-[#98A0AD]">
+            <p className="font-medium text-[#F0F2F5]">Conta demo (mock)</p>
+            <p className="mt-0.5 font-mono text-[11px] text-[#666F7D]">
+              pixel_dev / Battle123
+            </p>
           </div>
           <PixelButton
             type="button"
@@ -135,11 +135,11 @@ function LoginFormContent() {
         </div>
       </div>
 
-      <p className="mt-5 text-center text-xs text-[#94A3B8]">
+      <p className="mt-6 text-center text-xs text-[#98A0AD]">
         Ainda não tem conta?{' '}
         <Link
           href="/register"
-          className="font-semibold text-[#4ADE80] hover:underline"
+          className="font-medium text-[#48DCA3] transition-colors hover:text-[#74E8BC]"
         >
           Criar conta gratuita
         </Link>
@@ -150,7 +150,11 @@ function LoginFormContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="h-96 bg-[#131722] border-2 border-[#2A3248]" />}>
+    <Suspense
+      fallback={
+        <div className="h-96 rounded-2xl border border-white/[0.08] bg-[#1A1C20]" />
+      }
+    >
       <LoginFormContent />
     </Suspense>
   );

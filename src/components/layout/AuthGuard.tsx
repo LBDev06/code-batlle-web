@@ -20,11 +20,11 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     return (
       <div
         role="status"
-        className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-[#94A3B8]"
+        className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-[#98A0AD]"
       >
-        <span className="inline-block h-6 w-6 animate-spin border-2 border-[#38BDF8] border-t-transparent" />
-        <p className="font-pixel text-xs uppercase tracking-widest">
-          Carregando Arena...
+        <span className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#4C7EFF]/30 border-t-[#4C7EFF]" />
+        <p className="text-xs font-medium text-[#98A0AD]">
+          Carregando arena...
         </p>
       </div>
     );

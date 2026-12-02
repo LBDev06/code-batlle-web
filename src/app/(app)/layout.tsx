@@ -15,7 +15,7 @@ export default function AppShellLayout({
 
   return (
     <AuthGuard>
-      <div className="min-h-screen bg-[#0B0D14] flex flex-col">
+      <div className="min-h-screen bg-[#131416] flex flex-col">
         {!isBattleRoute && <Navbar />}
         <div className="flex-1">{children}</div>
       </div>

@@ -60,6 +60,18 @@ describe('Lobby e Salas Privadas', () => {
     await user.clear(durationInput);
     await user.type(durationInput, '35');
 
+    // Seleciona dificuldade usando o menu customizado
+    const difficultyTrigger = screen.getByRole('combobox', {
+      name: /^dificuldade$/i,
+    });
+    expect(difficultyTrigger).toHaveTextContent('Médio');
+    await user.click(difficultyTrigger);
+    expect(difficultyTrigger).toHaveAttribute('aria-expanded', 'true');
+
+    await user.click(screen.getByRole('option', { name: /difícil/i }));
+    expect(difficultyTrigger).toHaveAttribute('aria-expanded', 'false');
+    expect(difficultyTrigger).toHaveTextContent('Difícil');
+
     await user.click(
       screen.getByRole('button', { name: /criar sala privada/i }),
     );

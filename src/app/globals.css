@@ -266,6 +266,22 @@ body {
   animation: tab-content-in 0.24s var(--ease-expo-out) both;
 }
 
+@keyframes dropdown-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdown-in 0.16s var(--ease-expo-out) both;
+  transform-origin: top center;
+}
+
 /* Respect user reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   .animate-reveal,
@@ -279,7 +295,8 @@ body {
   .animate-radar-ring,
   .animate-radar-sweep,
   .animate-soft-breathe,
-  .animate-tab-in {
+  .animate-tab-in,
+  .animate-dropdown-in {
     animation: none !important;
     transition: none !important;
   }

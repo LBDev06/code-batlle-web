@@ -23,6 +23,7 @@ export type PixelIconName =
   | 'close'
   | 'chevron-right'
   | 'chevron-left'
+  | 'chevron-down'
   | 'wifi-off'
   | 'camera'
   | 'upload'
@@ -156,6 +157,7 @@ const ICON_PATHS: Record<PixelIconName, React.ReactNode> = {
   ),
   'chevron-right': <polyline points="9 6 15 12 9 18" />,
   'chevron-left': <polyline points="15 6 9 12 15 18" />,
+  'chevron-down': <polyline points="6 9 12 15 18 9" />,
   'wifi-off': (
     <>
       <line x1="2" y1="2" x2="22" y2="22" />

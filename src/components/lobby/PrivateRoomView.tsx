@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import type { Difficulty, PrivateRoom } from '@/types';
 import {
   DIFFICULTY_CONFIG,
-  DIFFICULTY_LIST,
   PRIVATE_ROOM_MAX_MINUTES,
   PRIVATE_ROOM_MIN_MINUTES,
 } from '@/domain';
@@ -20,6 +19,7 @@ import {
   PixelInput,
   UserAvatar,
 } from '@/components/ui';
+import { DifficultySelect } from './DifficultySelect';
 
 export function PrivateRoomView({ code }: { code: string }) {
   const router = useRouter();
@@ -358,28 +358,13 @@ export function PrivateRoomView({ code }: { code: string }) {
 
           {isHost ? (
             <form onSubmit={handleSaveConfig} className="space-y-4">
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="edit-room-difficulty"
-                  className="text-xs font-medium text-[#98A0AD]"
-                >
-                  Dificuldade do desafio
-                </label>
-                <select
-                  id="edit-room-difficulty"
-                  value={configDifficulty}
-                  onChange={(e) =>
-                    setConfigDifficulty(e.target.value as Difficulty)
-                  }
-                  className="w-full rounded-lg border border-white/[0.1] bg-[#131416] px-3 py-2.5 text-sm text-[#F0F2F5] transition-all duration-200 hover:border-white/[0.18] focus:border-[#4C7EFF]/80 focus:outline-none focus:ring-2 focus:ring-[#4C7EFF]/20"
-                >
-                  {DIFFICULTY_LIST.map((diff) => (
-                    <option key={diff} value={diff}>
-                      {DIFFICULTY_CONFIG[diff].label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <DifficultySelect
+                id="edit-room-difficulty"
+                label="Dificuldade do desafio"
+                value={configDifficulty}
+                onChange={setConfigDifficulty}
+                accent="primary"
+              />
 
               <PixelInput
                 label="Duração (minutos)"

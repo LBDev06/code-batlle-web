@@ -71,6 +71,41 @@ describe('Lobby e Salas Privadas', () => {
     });
   });
 
+  it('exibe progresso de faixa, alterna entre últimos duelos e rivais na faixa e preenche atalhos de sala privada', async () => {
+    const user = userEvent.setup();
+    const demoUser = getMockDb().users[0]!.profile;
+
+    render(
+      <SessionProvider initialUser={demoUser}>
+        <LobbyPage />
+      </SessionProvider>,
+    );
+
+    // Progresso de faixa e histórico carregado
+    expect(
+      screen.getByRole('progressbar', {
+        name: /progresso para a próxima faixa de elo/i,
+      }),
+    ).toBeInTheDocument();
+    expect(await screen.findByText(/Soma de Dois Números/i)).toBeInTheDocument();
+
+    // Alterna para a aba de rivais próximos no ranking
+    const rivalsTab = screen.getByRole('tab', { name: /rivais na faixa/i });
+    await user.click(rivalsTab);
+    expect(rivalsTab).toHaveAttribute('aria-selected', 'true');
+    expect(await screen.findByText(/binary_wolf/i)).toBeInTheDocument();
+
+    // Atalho de duração na criação de sala privada
+    await user.click(screen.getByRole('button', { name: '45m' }));
+    expect(screen.getByLabelText(/tempo \(min\)/i)).toHaveValue(45);
+
+    // Atalho para preencher a sala aberta de demonstração
+    await user.click(screen.getByRole('button', { name: /sala aberta cb-7k9p/i }));
+    expect(screen.getByLabelText(/código ou link da sala/i)).toHaveValue(
+      'CB-7K9P',
+    );
+  });
+
   it('permite ao host configurar sala privada, simular convidado e iniciar partida', async () => {
     const user = userEvent.setup();
     const demoUser = getMockDb().users[0]!.profile;

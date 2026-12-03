@@ -103,6 +103,28 @@ body {
     );
 }
 
+/* Lobby Architectural Arena Backdrop */
+.lobby-stage-grid {
+  background-image:
+    linear-gradient(to right, rgba(240, 242, 245, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 242, 245, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 18%, #000 35%, transparent 100%);
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 2.8s linear infinite;
+}
+
 /* Fluid Choreographed Motion */
 @keyframes reveal-up {
   0% {
@@ -255,6 +277,7 @@ body {
   .animate-timer-alert,
   .animate-emote-float,
   .animate-radar-ring,
+  .animate-radar-sweep,
   .animate-soft-breathe,
   .animate-tab-in {
     animation: none !important;

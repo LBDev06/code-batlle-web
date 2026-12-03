@@ -3,8 +3,9 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import type { SupportedLanguage } from '@/types';
-import { getLanguageDefinition, SUPPORTED_LANGUAGES } from '@/domain';
+import { getLanguageDefinition } from '@/domain';
 import { PixelButton, PixelIcon } from '@/components/ui';
+import { LanguageSelect } from './LanguageSelect';
 
 const MonacoEditor = dynamic(() => import('@monaco-editor/react'), {
   ssr: false,
@@ -40,25 +41,11 @@ export const CodeEditor = React.memo(function CodeEditor({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#181A1F] px-3.5 py-2">
         <div className="flex items-center gap-2.5">
           <PixelIcon name="code" size={14} className="text-[#7CA3FF]" />
-          <label htmlFor="arena-language-select" className="sr-only">
-            Linguagem de programação
-          </label>
-          <select
-            id="arena-language-select"
-            aria-label="Linguagem de programação"
+          <LanguageSelect
             value={language}
+            onChange={onLanguageChange}
             disabled={readOnly}
-            onChange={(e) =>
-              onLanguageChange(e.target.value as SupportedLanguage)
-            }
-            className="rounded-lg border border-white/[0.1] bg-[#131416] px-2.5 py-1 font-mono text-xs text-[#F0F2F5] transition-colors hover:border-white/[0.18] focus:border-[#4C7EFF]/80 focus:outline-none"
-          >
-            {SUPPORTED_LANGUAGES.map((lang) => (
-              <option key={lang.id} value={lang.id}>
-                {lang.label}
-              </option>
-            ))}
-          </select>
+          />
           <span className="font-mono text-[11px] text-[#666F7D]">
             solution.{langDef.fileExtension}
           </span>

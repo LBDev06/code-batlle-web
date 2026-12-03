@@ -148,11 +148,21 @@ describe('Arena de Batalha 1v1', () => {
         await screen.findByRole('heading', { name: problem.title }),
       ).toBeInTheDocument();
 
-      // Troca linguagem para Python e volta para JavaScript
-      const langSelect = screen.getByLabelText(/linguagem de programação/i);
-      await user.selectOptions(langSelect, 'python');
-      expect(langSelect).toHaveValue('python');
-      await user.selectOptions(langSelect, 'javascript');
+      // Troca linguagem para Python e volta para JavaScript pelo menu customizado
+      const langSelect = screen.getByRole('combobox', {
+        name: /linguagem de programação/i,
+      });
+      expect(langSelect).toHaveTextContent('JavaScript');
+      await user.click(langSelect);
+      expect(langSelect).toHaveAttribute('aria-expanded', 'true');
+
+      await user.click(screen.getByRole('option', { name: /python 3/i }));
+      expect(langSelect).toHaveAttribute('aria-expanded', 'false');
+      expect(langSelect).toHaveTextContent('Python 3');
+
+      await user.click(langSelect);
+      await user.click(screen.getByRole('option', { name: /javascript/i }));
+      expect(langSelect).toHaveTextContent('JavaScript');
 
       // Cola a solução de referência no editor
       const editor = await screen.findByLabelText(/editor de código/i);

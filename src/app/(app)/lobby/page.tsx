@@ -236,8 +236,8 @@ export default function LobbyPage() {
           </div>
         </div>
 
-        {/* Lower Split: Open Season Activity + Private Duel Dock */}
-        <div className="grid items-start gap-8 lg:grid-cols-12">
+        {/* Lower Split: Season Activity + Private Duel Dock */}
+        <div className="grid items-stretch gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <ArenaActivityPanel
               recentMatches={recentMatches}

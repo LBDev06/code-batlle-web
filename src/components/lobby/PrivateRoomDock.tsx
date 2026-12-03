@@ -2,11 +2,10 @@
 
 import React from 'react';
 import type { UseFormReturn } from 'react-hook-form';
-import {
-  DIFFICULTY_CONFIG,
-  DIFFICULTY_LIST,
-  type CreateRoomFormValues,
-  type JoinRoomFormValues,
+import type { Difficulty } from '@/types';
+import type {
+  CreateRoomFormValues,
+  JoinRoomFormValues,
 } from '@/domain';
 import {
   PixelBadge,
@@ -15,6 +14,7 @@ import {
   PixelInput,
   cn,
 } from '@/components/ui';
+import { DifficultySelect } from './DifficultySelect';
 
 interface PrivateRoomDockProps {
   createForm: UseFormReturn<CreateRoomFormValues>;
@@ -36,6 +36,14 @@ export function PrivateRoomDock({
   onJoinRoom,
 }: PrivateRoomDockProps) {
   const watchedDuration = Number(createForm.watch('durationMinutes'));
+  const watchedDifficulty = createForm.watch('difficulty') ?? 'MEDIUM';
+
+  const handleSelectDifficulty = (difficulty: Difficulty) => {
+    createForm.setValue('difficulty', difficulty, {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
+  };
 
   const handleSelectPreset = (minutes: number) => {
     createForm.setValue('durationMinutes', minutes, {
@@ -54,12 +62,14 @@ export function PrivateRoomDock({
   return (
     <section
       aria-label="Salas privadas"
-      className="relative overflow-hidden rounded-3xl border border-[#A47CF3]/25 bg-[#16181E] p-6 sm:p-7"
+      className="relative flex h-full flex-col justify-between gap-6 rounded-3xl border border-[#A47CF3]/25 bg-[#16181E] p-6 sm:p-7"
     >
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#A47CF3]/70 to-transparent"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
+      >
+        <span className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#A47CF3]/70 to-transparent" />
+      </span>
 
       <div className="space-y-6">
         <div className="flex items-start justify-between gap-3">
@@ -80,7 +90,7 @@ export function PrivateRoomDock({
         {/* Create Private Room */}
         <form
           onSubmit={createForm.handleSubmit(onCreateRoom)}
-          className="space-y-4 border-b border-white/[0.08] pb-6"
+          className="space-y-4"
         >
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-medium text-[#F0F2F5]">
@@ -118,25 +128,13 @@ export function PrivateRoomDock({
           )}
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="room-difficulty"
-                className="text-xs font-medium text-[#98A0AD]"
-              >
-                Dificuldade
-              </label>
-              <select
-                id="room-difficulty"
-                className="w-full rounded-lg border border-white/[0.1] bg-[#111318] px-3 py-2.5 text-sm text-[#F0F2F5] transition-all duration-200 hover:border-white/[0.18] focus:border-[#A47CF3]/80 focus:outline-none focus:ring-2 focus:ring-[#A47CF3]/20"
-                {...createForm.register('difficulty')}
-              >
-                {DIFFICULTY_LIST.map((diff) => (
-                  <option key={diff} value={diff}>
-                    {DIFFICULTY_CONFIG[diff].label}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <DifficultySelect
+              id="room-difficulty"
+              label="Dificuldade"
+              value={watchedDifficulty}
+              onChange={handleSelectDifficulty}
+              accent="purple"
+            />
 
             <PixelInput
               label="Tempo (min)"
@@ -160,55 +158,55 @@ export function PrivateRoomDock({
             Criar Sala Privada
           </PixelButton>
         </form>
-
-        {/* Join Private Room */}
-        <form
-          onSubmit={joinForm.handleSubmit(onJoinRoom)}
-          className="space-y-3"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-xs font-medium text-[#F0F2F5]">
-              Entrar em sala existente
-            </h3>
-            <button
-              type="button"
-              onClick={handleFillDemoCode}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111318] px-2.5 py-0.5 text-[11px] text-[#98A0AD] transition-colors hover:border-[#A47CF3]/40 hover:text-[#D2BDFF] cursor-pointer"
-            >
-              <span>Sala aberta</span>
-              <span className="font-mono font-medium text-[#D2BDFF]">
-                CB-7K9P
-              </span>
-            </button>
-          </div>
-
-          {joinError && (
-            <p role="alert" className="text-xs text-[#FF8585]">
-              {joinError}
-            </p>
-          )}
-
-          <div className="flex items-start gap-2.5">
-            <div className="flex-1">
-              <PixelInput
-                label="Código ou link da sala"
-                placeholder="Ex: CB-7K9P"
-                className="bg-[#111318] font-mono uppercase"
-                error={joinForm.formState.errors.code?.message}
-                {...joinForm.register('code')}
-              />
-            </div>
-            <PixelButton
-              type="submit"
-              variant="secondary"
-              className="mt-6"
-              loading={joinForm.formState.isSubmitting}
-            >
-              Entrar
-            </PixelButton>
-          </div>
-        </form>
       </div>
+
+      {/* Join Private Room */}
+      <form
+        onSubmit={joinForm.handleSubmit(onJoinRoom)}
+        className="space-y-3 border-t border-white/[0.08] pt-6"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-xs font-medium text-[#F0F2F5]">
+            Entrar em sala existente
+          </h3>
+          <button
+            type="button"
+            onClick={handleFillDemoCode}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111318] px-2.5 py-0.5 text-[11px] text-[#98A0AD] transition-colors hover:border-[#A47CF3]/40 hover:text-[#D2BDFF] cursor-pointer"
+          >
+            <span>Sala aberta</span>
+            <span className="font-mono font-medium text-[#D2BDFF]">
+              CB-7K9P
+            </span>
+          </button>
+        </div>
+
+        {joinError && (
+          <p role="alert" className="text-xs text-[#FF8585]">
+            {joinError}
+          </p>
+        )}
+
+        <div className="flex items-start gap-2.5">
+          <div className="flex-1">
+            <PixelInput
+              label="Código ou link da sala"
+              placeholder="Ex: CB-7K9P"
+              className="bg-[#111318] font-mono uppercase"
+              error={joinForm.formState.errors.code?.message}
+              {...joinForm.register('code')}
+            />
+          </div>
+          <PixelButton
+            type="submit"
+            variant="secondary"
+            className="mt-6"
+            loading={joinForm.formState.isSubmitting}
+          >
+            Entrar
+          </PixelButton>
+        </div>
+      </form>
     </section>
   );
 }

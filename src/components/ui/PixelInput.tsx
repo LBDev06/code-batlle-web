@@ -37,6 +37,7 @@ export const PixelInput = React.forwardRef<HTMLInputElement, PixelInputProps>(
           }
           className={cn(
             'w-full rounded-lg border bg-[#131416] px-3.5 py-2.5 text-sm text-[#F0F2F5] placeholder:text-[#666F7D] transition-all duration-200',
+            '[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
             'focus:outline-none focus:border-[#4C7EFF]/80 focus:ring-2 focus:ring-[#4C7EFF]/20',
             'disabled:opacity-45 disabled:cursor-not-allowed',
             error
